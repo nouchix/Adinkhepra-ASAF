@@ -64,8 +64,8 @@ const TIERS = [
     tagline: 'Self-serve post-quantum MCP gateway for developers & single-operator teams.',
     modules: ['+ KTOS Profile', '+ Shadow AI Lite', '+ SEKHEM WAF'],
     features: ['1,000 Tokenomics credits', 'Everything in Community', 'Real-time Shadow AI discovery (Ollama/vLLM)', 'SEKHEM L7 WAF prompt injection defense', '7-day cloudless DAG audit log', 'Stripe instant self-serve activation'],
-    cta: 'Subscribe via Stripe ($49.99/mo)',
-    ctaHref: 'https://buy.stripe.com/7sY6oH2bM8Fc5x90F59ws03',
+    cta: 'Request Starter Access',
+    ctaHref: 'https://calendly.com/cybersouhimbou',
     badge: 'Starter',
     featured: false,
     sovereign: false,
@@ -909,7 +909,7 @@ function ForensicReplayVisualizer3D() {
             Lineage You Can Prove. Step by Step.
           </h3>
           <p className="text-xs sm:text-sm text-slate-400 max-w-2xl mx-auto leading-relaxed">
-            Standard logs tell you an action occurred. Lineation tells you why in their cloud database. KTOS gives you mathematical non-repudiation on your own bare-metal host.
+            Standard logs tell you an action occurred. Lineation tells you why in their cloud database. KTOS gives you cryptographic non-repudiation on your own bare-metal host.
           </p>
         </div>
 
@@ -1052,10 +1052,10 @@ export default function KTOSPage() {
               { label: 'The 3 Problems', href: '#problems' },
               { label: 'Get Started', href: '#onboarding' },
               { label: 'How It Works', href: '#how-it-works' },
-              { label: 'Assault Benchmark (92/92)', href: '#cyberstryke' },
-              { label: 'Modules', href: '#modules' },
+              { label: 'STIGViewer Case Studies', href: '#stigviewer-traction' },
+              { label: 'KTOS Modules', href: '#modules' },
               { label: 'Documentation', href: '/docs' },
-              { label: 'Pricing', href: '#pricing' },
+              { label: 'Pricing & Services', href: '#pricing' },
               { label: 'Company', href: '#company' },
             ].map(link => (
               <a key={link.href} href={link.href}
@@ -1379,8 +1379,8 @@ export default function KTOSPage() {
                     When auditors examine your systems, you don&apos;t guess. You export a complete OSCAL evidence package proving your SPRS score matches live machines right now.
                   </p>
                   <div className="pt-2 text-xs font-mono text-[#00d4ff] font-semibold space-y-1">
-                    <div>✓ Zero personal FCA liability</div>
-                    <div>✓ 100% audit-admissible proof · Zero cloud egress</div>
+                    <div>✓ Signed machine proof for SPRS self-attestations</div>
+                    <div>✓ Audit-admissible OSCAL 1.1.2 export · Zero cloud egress</div>
                   </div>
                 </div>
               </div>
@@ -1951,25 +1951,131 @@ export default function KTOSPage() {
 
       <div className="section-divider mx-12" />
 
-      {/* ── 12-MODULE GRID ───────────────────────────────────────── */}
+      {/* ── VERIFIED PARTNER TRACTION: STIGVIEWER API & MCP BETA CASE STUDIES ── */}
+      <section id="stigviewer-traction" className="relative py-28 px-6 bg-[rgba(201,162,39,0.02)] border-y border-[rgba(201,162,39,0.12)]">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16 reveal">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-5 border border-[rgba(201,162,39,0.35)] bg-[rgba(201,162,39,0.08)]">
+              <Award size={14} className="text-[#c9a227]" />
+              <span className="text-xs text-[#c9a227] font-mono font-bold tracking-wider uppercase">
+                Verified Partner Traction · MoxyWolf / STIGViewer.com / OpenControls.ai
+              </span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-4" style={{ fontFamily: 'Space Grotesk' }}>
+              Battle-Tested on the Industry&apos;s{' '}
+              <span style={{ background: 'linear-gradient(135deg, #c9a227, #00d4ff)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+                Primary DISA STIG Reference Platform
+              </span>
+            </h2>
+            <p className="text-slate-300 max-w-3xl mx-auto text-base leading-relaxed">
+              Appointed to the <strong>STIGViewer.com Customer Advisory Board (CAB)</strong> in July 2026, NouchiX stress-tested both the production STIGViewer REST API and the STIGViewer MCP Server Beta using <strong>KTOS Modules</strong>. Every finding was verified on the wire and deployed to production by MoxyWolf engineering.
+            </p>
+          </div>
+
+          {/* Two Separate Case Study Cards */}
+          <div className="grid lg:grid-cols-2 gap-8 mb-12">
+            {/* Case Study 1: REST API Hardening */}
+            <div className="p-8 rounded-2xl glass border border-[rgba(201,162,39,0.3)] bg-gradient-to-br from-[rgba(15,20,32,0.95)] to-[rgba(7,9,15,0.95)] flex flex-col justify-between reveal">
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <span className="text-xs font-mono font-bold text-[#c9a227] px-3 py-1 rounded-full bg-[rgba(201,162,39,0.12)] border border-[rgba(201,162,39,0.3)]">
+                    CASE STUDY 01 · REST API HARDENING
+                  </span>
+                  <span className="text-xs font-mono text-emerald-400 font-bold">7 / 7 Fixes Shipped to Production [VERIFIED]</span>
+                </div>
+                <h3 className="text-2xl font-black text-white mb-3" style={{ fontFamily: 'Space Grotesk' }}>
+                  Eliminating Multi-CCI Audit-Trail Truncation Across RHEL 9, RHEL 10 &amp; Windows Server 2022
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
+                  When a single DISA STIG rule satisfies multiple Common Control Identifiers (CCIs)—such as RHEL 9 Rule <code className="text-[#00d4ff]">V-257779</code>, which maps to 6 distinct CCIs—a scalar string field silently drops 5 of the 6 mappings. Using <strong>KTOS STIG Engine</strong>, NouchiX identified 7 production API defects and architectural gaps.
+                </p>
+                <ul className="space-y-2.5 text-xs text-slate-300 mb-6">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle size={14} className="text-[#c9a227] shrink-0 mt-0.5" />
+                    <span><strong>Multi-CCI Array Preservation (<code className="text-[#c9a227]">ruleIdents: []</code>):</strong> Restored full CCI lineage across 164 rules in RHEL 9 (V2R9), 159 rules in RHEL 10 (V1R2), and 82 rules in Windows Server 2022 (V2R9).</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle size={14} className="text-[#c9a227] shrink-0 mt-0.5" />
+                    <span><strong>Schema-Valid DISA CKLB Export (<code className="text-[#c9a227]">SV3_CKLB_1_0</code>):</strong> Replaced silent raw-JSON fallback on <code>?format=cklb</code> with authentic DISA Checklist files ready for assessors.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle size={14} className="text-[#c9a227] shrink-0 mt-0.5" />
+                    <span><strong>Atomic Batch Crosswalk &amp; Paginated Controls:</strong> Cut 446 sequential HTTP calls per STIG down to a single 250-CCI batch POST and added <code>/controls</code> pagination plus <code>/stigs/changelog?since=</code> delta sync.</span>
+                  </li>
+                </ul>
+              </div>
+              <div className="p-4 rounded-xl bg-black/50 border border-slate-800/80 text-xs text-slate-300 italic">
+                &ldquo;You&apos;ve been kicking the API since July, and your bug reports actually changed the product — thank you.&rdquo;
+                <div className="not-italic font-mono text-[11px] text-[#c9a227] mt-1.5 font-semibold">
+                  — Dorian Cougias, Co-Founder, STIGViewer.com / OpenControls.ai [VERIFIED]
+                </div>
+              </div>
+            </div>
+
+            {/* Case Study 2: MCP Server Beta Testing */}
+            <div className="p-8 rounded-2xl glass border border-[rgba(0,212,255,0.3)] bg-gradient-to-br from-[rgba(15,20,32,0.95)] to-[rgba(7,9,15,0.95)] flex flex-col justify-between reveal">
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <span className="text-xs font-mono font-bold text-[#00d4ff] px-3 py-1 rounded-full bg-[rgba(0,212,255,0.12)] border border-[rgba(0,212,255,0.3)]">
+                    CASE STUDY 02 · STIGVIEWER MCP BETA TESTING
+                  </span>
+                  <span className="text-xs font-mono text-emerald-400 font-bold">Same-Day Fix · 10/10 Retest PASS (&lt;500ms) [VERIFIED]</span>
+                </div>
+                <h3 className="text-2xl font-black text-white mb-3" style={{ fontFamily: 'Space Grotesk' }}>
+                  How KTOS Wire Replay Isolated an Unlogged Edge Loopback Defect on the STIGViewer MCP Beta
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
+                  During Phase 2 evaluation of <code className="text-[#00d4ff]">stigviewer.com/api/mcp</code>, authenticated paid SAMS tokens received a polite refusal telling the agent to upgrade its plan—while MoxyWolf&apos;s internal REST API logs showed zero errors. <strong>KTOS Flight Recorder</strong> captured and signed the exact wire transcript under FIPS 204 <code className="text-[#00d4ff]">ML-DSA-65</code>.
+                </p>
+                <ul className="space-y-2.5 text-xs text-slate-300 mb-6">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle size={14} className="text-[#00d4ff] shrink-0 mt-0.5" />
+                    <span><strong>Proof Beats Narrative:</strong> Wire replay proved a Cloudflare edge bot rule intercepted the MCP server&apos;s internal loopback call to the public REST hostname, turning an unlogged <code>HTTP 403</code> into a false plan refusal. Fixed in production same-day.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle size={14} className="text-[#00d4ff] shrink-0 mt-0.5" />
+                    <span><strong>Verified Agent Guardrails:</strong> Validated STIGViewer&apos;s 11 MCP tools, including the <code>&quot;ARRANGER, NOT AUTHOR&quot;</code> prompt-injection defense, 3-way coverage split with human <code>residue</code>, and 22-blank-column POA&M rule.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle size={14} className="text-[#00d4ff] shrink-0 mt-0.5" />
+                    <span><strong>Open-Core Funnel + Commercial Gate:</strong> Our free MIT/Apache open-core server (<code>mcp.souhimbou.ai</code>, 14 tools) stays forkable with zero STIGViewer credentials; full 113-tool STIG/CMMC intelligence runs gated on <code>ktos.souhimbou.ai</code>.</span>
+                  </li>
+                </ul>
+              </div>
+              <div className="p-4 rounded-xl bg-black/50 border border-slate-800/80 text-xs text-slate-300 italic">
+                &ldquo;Thank you for the evaluation report. It was thorough, the wire logs were exactly what we needed, and it surfaced a defect on our side that our own monitoring had missed... reproduced, verified, and deployed to production.&rdquo;
+                <div className="not-italic font-mono text-[11px] text-[#00d4ff] mt-1.5 font-semibold">
+                  — Michael Flanagan, Co-Founder &amp; Head of Engineering, MoxyWolf / STIGViewer.com [VERIFIED]
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="section-divider mx-12" />
+
+      {/* ── 12-MODULE GRID (TIER 1 PRODUCT: KTOS MODULES) ────────── */}
       <section id="modules" className="relative py-28 px-6">
         <div className="max-w-7xl mx-auto">
 
           <div className="text-center mb-12 reveal">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-5 border border-[rgba(0,212,255,0.15)]">
               <Layers size={12} className="text-[#00d4ff]" />
-              <span className="text-xs text-slate-400 font-mono">12 Named KTOS Modules</span>
+              <span className="text-xs text-slate-400 font-mono">Tier 1 Product · KTOS Modules (No Decoder Ring Required)</span>
             </div>
             <h2 className="text-4xl lg:text-5xl font-black text-white mb-4"
               style={{ fontFamily: 'Space Grotesk' }}>
-              One Platform.{' '}
+              KTOS Modules:{' '}
               <span style={{ background: 'linear-gradient(135deg, #00d4ff, #22c55e)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-                Complete Trust.
+                Plain-English Proof for Live Systems
               </span>
             </h2>
-            <p className="text-slate-400 max-w-2xl mx-auto">
-              Every module is post-quantum signed, DAG-attested, and sovereignty-auditable.
-              Mix and match by deployment tier.
+            <p className="text-slate-300 max-w-3xl mx-auto text-sm sm:text-base leading-relaxed mb-3">
+              <strong>The outcome you can repeat to your board:</strong> <em>&ldquo;We licensed KTOS Modules so our live servers, our DISA STIG checks, and our System Security Plan carry signed cryptographic proof that holds up when an auditor or prime contractor tests our SPRS score.&rdquo;</em>
+            </p>
+            <p className="text-slate-400 max-w-2xl mx-auto text-xs sm:text-sm">
+              Every module is post-quantum signed (FIPS 204 ML-DSA-65 / ML-DSA-87), anchored in an append-only SHA-256 DAG, and inspectable offline.
             </p>
           </div>
 
@@ -2354,28 +2460,52 @@ export default function KTOSPage() {
             ))}
           </div>
 
-          {/* Advisory note */}
-          <div className="mt-8 glass rounded-xl p-5 flex flex-col md:flex-row items-start md:items-center gap-4 reveal border border-[rgba(239,68,68,0.25)]">
-            <div className="w-10 h-10 rounded-lg bg-[rgba(239,68,68,0.1)] border border-[rgba(239,68,68,0.2)] flex items-center justify-center shrink-0">
-              <AlertTriangle size={18} className="text-red-400" />
-            </div>
-            <div className="flex-1">
-              <div className="font-semibold text-white text-sm">Remediation Advisory &amp; Diagnostic Session (100% Credited to Pilot)</div>
-              <div className="text-xs text-slate-400 mt-1 leading-relaxed">
-                Book a 1-on-1 session with founder Souhimbou &quot;Cyber&quot; Doh Kone (Army Signal Corps 25S SATCOM) or order the full Godfather Report walkthrough + SPRS projection.
+          {/* Tier 2 Services: CMMC 2.0 Enabler, Gap Assessment & Enclave Advisory */}
+          <div id="services-tier" className="mt-10 rounded-2xl border border-[rgba(201,162,39,0.35)] bg-gradient-to-br from-[rgba(15,20,32,0.95)] to-[rgba(7,9,15,0.95)] p-6 lg:p-8 reveal">
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-800">
+              <div>
+                <span className="text-xs font-mono uppercase tracking-wider text-[#c9a227] font-bold">
+                  Tier 2 Offering · Services &amp; Readiness Engineering
+                </span>
+                <h3 className="text-2xl font-black text-white mt-1" style={{ fontFamily: 'Space Grotesk' }}>
+                  CMMC 2.0 Enabler, Technical Gap Assessment &amp; Enclave Advisory
+                </h3>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <a href="https://buy.stripe.com/5kQ00j17I4oW0cPdrR9ws01" target="_blank" rel="noopener noreferrer"
+                  className="btn-cyan text-xs py-2.5 px-4 whitespace-nowrap text-center font-bold">
+                  💳 Book 1-Hr Diagnostic ($150 — Credited to Pilot)
+                </a>
+                <a href="https://calendly.com/cybersouhimbou" target="_blank" rel="noopener noreferrer"
+                  className="btn-ghost text-xs py-2.5 px-4 whitespace-nowrap text-center border border-[rgba(201,162,39,0.4)] text-[#c9a227]">
+                  📅 Schedule Scoped Gap Assessment
+                </a>
               </div>
             </div>
-            <div className="flex flex-col sm:flex-row gap-2 shrink-0">
-              <a href="https://buy.stripe.com/5kQ00j17I4oW0cPdrR9ws01"
-                target="_blank" rel="noopener noreferrer"
-                className="btn-cyan text-xs py-2 px-4 whitespace-nowrap text-center">
-                💳 Buy 1-Hr Session ($150)
-              </a>
-              <a href="https://calendly.com/cybersouhimbou"
-                target="_blank" rel="noopener noreferrer"
-                className="btn-ghost text-xs py-2 px-4 whitespace-nowrap text-center">
-                📅 Book Directly
-              </a>
+
+            <div className="grid lg:grid-cols-3 gap-6 mb-6">
+              <div className="p-4 rounded-xl bg-black/40 border border-slate-800/80">
+                <div className="text-xs font-mono text-[#00d4ff] font-bold mb-1.5">1. Dogfooded Enclave Gap Assessment</div>
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  We deploy <strong>KTOS Modules</strong> inside your boundary (modeled on our own dogfooded <code>asaf-compliance</code> enclave) to evaluate all 110 NIST SP 800-171 Rev 2 controls across 1,642 automated OS checks and produce a 110-Control Shared Responsibility Matrix (SRM).
+                </p>
+              </div>
+              <div className="p-4 rounded-xl bg-black/40 border border-slate-800/80">
+                <div className="text-xs font-mono text-[#c9a227] font-bold mb-1.5">2. Zero-Duplication GRC &amp; OSCAL Packaging</div>
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  Includes 58 customized CMMC Level 2 policy templates, 1-click OSCAL 1.1.2 &amp; eMASS evidence export, and zero-duplication MCP federation with partner GRC platforms (including <strong>PolicyCo</strong> and our <strong>Secureframe Service Partner</strong> workflow).
+                </p>
+              </div>
+              <div className="p-4 rounded-xl bg-black/40 border border-slate-800/80">
+                <div className="text-xs font-mono text-emerald-400 font-bold mb-1.5">3. Published Cyber AB &amp; Partner Roadmap</div>
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  Led by Founder Souhimbou &ldquo;Spencer&rdquo; Doh Kone (Army Signal Corps 25S Veteran · Active Secret Clearance · Cyber AB <strong>RP &rarr; RPA &rarr; CCP</strong> progression) under SecRed Knowledge Inc. d/b/a NouchiX (Candidate <strong>RPO</strong> &amp; Official <strong>STIGViewer / OpenControls Partner</strong>).
+                </p>
+              </div>
+            </div>
+
+            <div className="p-4 rounded-xl bg-[rgba(239,68,68,0.06)] border border-[rgba(239,68,68,0.25)] text-[11px] text-slate-300 leading-relaxed font-mono">
+              <strong className="text-red-400">IMPORTANT SERVICE &amp; AUDIT BOUNDARY:</strong> SecRed Knowledge Inc. (d/b/a NouchiX) is a software vendor and compliance readiness advisor, not an accredited C3PAO (Certified Third-Party Assessment Organization). Our KTOS Modules and advisory services verify technical configurations, surface gaps, and generate cryptographically signed evidence records. We do not certify compliance, issue formal CMMC certificates, or guarantee that a customer will pass a government or third-party audit. Final assessment determinations rest solely with the customer&apos;s accredited assessor or contracting officer.
             </div>
           </div>
         </div>
