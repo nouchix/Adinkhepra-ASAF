@@ -1979,9 +1979,9 @@ export default function KTOSPage() {
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                   <span className="text-xs font-mono font-bold text-[#c9a227] px-3 py-1 rounded-full bg-[rgba(201,162,39,0.12)] border border-[rgba(201,162,39,0.3)]">
-                    CASE STUDY 01 · REST API HARDENING
+                    CASE STUDY 01 · REST API INTEGRATION TESTING
                   </span>
-                  <span className="text-xs font-mono text-emerald-400 font-bold">7 / 7 Fixes Shipped to Production [VERIFIED]</span>
+                  <span className="text-xs font-mono text-emerald-400 font-bold">7 Defects Reported · Fixes Confirmed Live</span>
                 </div>
                 <h3 className="text-2xl font-black text-white mb-3" style={{ fontFamily: 'Space Grotesk' }}>
                   Eliminating Multi-CCI Audit-Trail Truncation Across RHEL 9, RHEL 10 &amp; Windows Server 2022
@@ -2004,11 +2004,9 @@ export default function KTOSPage() {
                   </li>
                 </ul>
               </div>
-              <div className="p-4 rounded-xl bg-black/50 border border-slate-800/80 text-xs text-slate-300 italic">
-                &ldquo;You&apos;ve been kicking the API since July, and your bug reports actually changed the product — thank you.&rdquo;
-                <div className="not-italic font-mono text-[11px] text-[#c9a227] mt-1.5 font-semibold">
-                  — Dorian Cougias, Co-Founder, STIGViewer.com / OpenControls.ai [VERIFIED]
-                </div>
+              <div className="p-4 rounded-xl bg-black/50 border border-slate-800/80 text-xs text-slate-300">
+                NouchiX is a featured partner in the{' '}
+                <a href="https://www.stigviewer.com/partners" target="_blank" rel="noopener noreferrer" className="text-[#c9a227] underline">STIGViewer partner directory</a>.
               </div>
             </div>
 
@@ -2019,7 +2017,7 @@ export default function KTOSPage() {
                   <span className="text-xs font-mono font-bold text-[#00d4ff] px-3 py-1 rounded-full bg-[rgba(0,212,255,0.12)] border border-[rgba(0,212,255,0.3)]">
                     CASE STUDY 02 · STIGVIEWER MCP BETA TESTING
                   </span>
-                  <span className="text-xs font-mono text-emerald-400 font-bold">Same-Day Fix · 10/10 Retest PASS (&lt;500ms) [VERIFIED]</span>
+                  <span className="text-xs font-mono text-emerald-400 font-bold">Defect Isolated · Fixed Same Day</span>
                 </div>
                 <h3 className="text-2xl font-black text-white mb-3" style={{ fontFamily: 'Space Grotesk' }}>
                   How KTOS Wire Replay Isolated an Unlogged Edge Loopback Defect on the STIGViewer MCP Beta
@@ -2034,19 +2032,17 @@ export default function KTOSPage() {
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle size={14} className="text-[#00d4ff] shrink-0 mt-0.5" />
-                    <span><strong>Verified Agent Guardrails:</strong> Validated STIGViewer&apos;s 11 MCP tools, including the <code>&quot;ARRANGER, NOT AUTHOR&quot;</code> prompt-injection defense, 3-way coverage split with human <code>residue</code>, and 22-blank-column POA&M rule.</span>
+                    <span><strong>Agent Guardrails Reviewed:</strong> Enumerated STIGViewer&apos;s 11 MCP tools and exercised them on the wire, including the <code>&quot;ARRANGER, NOT AUTHOR&quot;</code> prompt-injection defense, 3-way coverage split with human <code>residue</code>, and 22-blank-column POA&M rule.</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle size={14} className="text-[#00d4ff] shrink-0 mt-0.5" />
-                    <span><strong>Open-Core Funnel + Commercial Gate:</strong> Our free MIT/Apache open-core server (<code>mcp.souhimbou.ai</code>, 14 tools) stays forkable with zero STIGViewer credentials; full 113-tool STIG/CMMC intelligence runs gated on <code>ktos.souhimbou.ai</code>.</span>
+                    <span><strong>Open-Core Funnel + Commercial Gate:</strong> Our free MIT/Apache open-core server (<code>mcp.souhimbou.ai</code>, 14 tools) stays forkable with zero STIGViewer credentials; full 120-tool STIG/CMMC intelligence runs gated on <code>ktos.souhimbou.ai</code>.</span>
                   </li>
                 </ul>
               </div>
-              <div className="p-4 rounded-xl bg-black/50 border border-slate-800/80 text-xs text-slate-300 italic">
-                &ldquo;Thank you for the evaluation report. It was thorough, the wire logs were exactly what we needed, and it surfaced a defect on our side that our own monitoring had missed... reproduced, verified, and deployed to production.&rdquo;
-                <div className="not-italic font-mono text-[11px] text-[#00d4ff] mt-1.5 font-semibold">
-                  — Michael Flanagan, Co-Founder &amp; Head of Engineering, MoxyWolf / STIGViewer.com [VERIFIED]
-                </div>
+              <div className="p-4 rounded-xl bg-black/50 border border-slate-800/80 text-xs text-slate-300">
+                Full engagement write-up to follow after STIGViewer review. NouchiX is a featured partner in the{' '}
+                <a href="https://www.stigviewer.com/partners" target="_blank" rel="noopener noreferrer" className="text-[#00d4ff] underline">STIGViewer partner directory</a>.
               </div>
             </div>
           </div>
