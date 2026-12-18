@@ -6,6 +6,7 @@ import {
   CheckCircle, Calendar, AlertTriangle, FileCheck, Terminal, Cpu
 } from 'lucide-react'
 import { ControlPlane3D } from '@/components/ControlPlane3D'
+import { LiveProofSimulator } from '@/components/LiveProofSimulator'
 
 const CALENDLY_URL = 'https://calendly.com/cybersouhimbou'
 const PRO_STRIPE_URL = 'https://buy.stripe.com/cNi4gz2bM4oWe3FafF9ws07'
@@ -183,6 +184,16 @@ export default function NouchiXCorporatePage() {
 
           {/* Native Interactive 3D Control Plane (Zero external iframe blocking) */}
           <ControlPlane3D />
+
+          {/* Interactive Live Proof Simulator + Real Console Screenshot */}
+          <LiveProofSimulator />
+          <div className="mt-8 rounded-xl border border-[#23304a] bg-[#0f1420] overflow-hidden shadow-xl">
+            <img src="/cmmc-dag-ui.png" alt="KHEPRA Sovereign Defense Visual Studio — Live CMMC & DAG Console" className="w-full h-auto block" />
+            <div className="px-4 py-2.5 border-t border-[#23304a] flex flex-wrap justify-between font-mono text-[11px] text-[#94a3b8]">
+              <span>LIVE CONSOLE CAPTURE // KHEPRA SOVEREIGN DEFENSE VISUAL STUDIO (CMMC L2 + ML-DSA-87 DAG)</span>
+              <a href="https://adinkhepra.com" className="text-[#d4a934] hover:underline">Open Studio -&gt;</a>
+            </div>
+          </div>
         </section>
 
         {/* PAIN POINTS */}

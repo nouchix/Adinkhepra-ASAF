@@ -102,6 +102,7 @@ export function ControlPlane3D() {
     if (!ctx) return
 
     let animId = 0
+    let pulse = 0
     const render = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
       const w = canvas.clientWidth
@@ -125,6 +126,7 @@ export function ControlPlane3D() {
       if (!rotRef.current.dragging) {
         rotRef.current.ry += 0.0045
       }
+      pulse = (pulse + 0.012) % 1
 
       const { rx, ry } = rotRef.current
       const cosX = Math.cos(rx), sinX = Math.sin(rx)
@@ -146,8 +148,8 @@ export function ControlPlane3D() {
         }
       })
 
-      // Draw edges
-      for (const [a, b] of EDGES) {
+      // Draw edges + animated data packets
+      EDGES.forEach(([a, b], idx) => {
         const p1 = projected[a]
         const p2 = projected[b]
         ctx.beginPath()
@@ -156,7 +158,13 @@ export function ControlPlane3D() {
         ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)'
         ctx.lineWidth = 1.25
         ctx.stroke()
-      }
+
+        const k = (pulse + idx * 0.17) % 1
+        ctx.beginPath()
+        ctx.arc(p1.sx + (p2.sx - p1.sx) * k, p1.sy + (p2.sy - p1.sy) * k, 2.4, 0, Math.PI * 2)
+        ctx.fillStyle = p2.node.color
+        ctx.fill()
+      })
 
       // Sort back-to-front
       const sorted = [...projected].sort((a, b) => b.z - a.z)
