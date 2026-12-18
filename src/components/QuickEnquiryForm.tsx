@@ -30,10 +30,10 @@ export function QuickEnquiryForm({
           <h3 className="text-lg font-bold text-white mt-0.5">{heading}</h3>
         </div>
         <a
-          href="tel:+15185284019"
+          href="tel:+12676561505"
           className="inline-flex items-center gap-1.5 rounded-md border border-[#23304a] bg-[#080c14] px-3 py-1.5 font-mono text-xs text-white hover:border-[#d4a934]"
         >
-          <Phone className="h-3.5 w-3.5 text-[#d4a934]" /> +1-518-528-4019
+          <Phone className="h-3.5 w-3.5 text-[#d4a934]" /> +1-267-656-1505
         </a>
       </div>
 
@@ -44,7 +44,7 @@ export function QuickEnquiryForm({
           </div>
           <p className="text-xs text-[#94a3b8]">
             Topic: <strong className="text-white">{defaultTopic}</strong>. Lock in your slot on Calendly or call{' '}
-            <a href="tel:+15185284019" className="text-[#00d4ff] underline">+1-518-528-4019</a>.
+            <a href="tel:+12676561505" className="text-[#00d4ff] underline">+1-267-656-1505</a>.
           </p>
           <a
             href="https://calendly.com/cybersouhimbou"

@@ -14,8 +14,8 @@ export default function CmmcReadinessPage() {
       <div className="mx-auto max-w-4xl space-y-10">
         <div className="flex items-center justify-between text-xs font-mono text-[#94a3b8]">
           <Link href="/" className="hover:text-white">&lt;- Back to NouchiX</Link>
-          <a href="tel:+15185284019" className="inline-flex items-center gap-1.5 text-[#d4a934]">
-            <Phone className="h-3.5 w-3.5" /> +1-518-528-4019
+          <a href="tel:+12676561505" className="inline-flex items-center gap-1.5 text-[#d4a934]">
+            <Phone className="h-3.5 w-3.5" /> +1-267-656-1505
           </a>
         </div>
 

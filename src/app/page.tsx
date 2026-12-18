@@ -166,10 +166,10 @@ export default function NouchiXCorporatePage() {
               <Calendar className="h-4 w-4" /> Claim Free 15-Min Shadow MCP Audit
             </a>
             <a
-              href="tel:+15185284019"
+              href="tel:+12676561505"
               className="font-mono text-sm text-[#e2e8f0] hover:text-[#d4a934] transition-colors"
             >
-              Call +1-518-528-4019
+              Call +1-267-656-1505
             </a>
             <Link
               href="/cmmc-readiness"
