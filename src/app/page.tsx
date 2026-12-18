@@ -7,6 +7,7 @@ import {
 } from 'lucide-react'
 import { ControlPlane3D } from '@/components/ControlPlane3D'
 import { LiveProofSimulator } from '@/components/LiveProofSimulator'
+import { QuickEnquiryForm } from '@/components/QuickEnquiryForm'
 
 const CALENDLY_URL = 'https://calendly.com/cybersouhimbou'
 const PRO_STRIPE_URL = 'https://buy.stripe.com/cNi4gz2bM4oWe3FafF9ws07'
@@ -136,50 +137,53 @@ export default function NouchiXCorporatePage() {
       <main className="mx-auto max-w-6xl px-6">
         {/* HERO */}
         <section className="py-14 md:py-20 border-b border-[#23304a]">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#d4a934]/40 bg-[#0f1420] px-3.5 py-1.5 font-mono text-xs text-[#d4a934]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#00d4ff]/40 bg-[#0f1420] px-3.5 py-1.5 font-mono text-xs text-[#00d4ff]">
             <Award className="h-3.5 w-3.5" />
-            FEATURED STIGVIEWER PARTNER · 2,700+ GHCR PULLS · SDVOSB-ELIGIBLE
+            PRIMARY OFFER: STOPPING ROGUE AI AGENTS · FEATURED STIGVIEWER PARTNER · SDVOSB-ELIGIBLE
           </div>
 
           <h1 className="mt-6 text-4xl md:text-6xl font-bold tracking-tight leading-[1.04] max-w-5xl">
-            Stop Signing SPRS Scores on Faith.{' '}
-            <span className="text-[#00d4ff]">Ship Cryptographic Proof</span> for{' '}
-            <span className="text-[#d4a934]">Defense &amp; AI Agents</span>.
+            Stop Rogue AI Agents{' '}
+            <span className="text-[#00d4ff]">Before They Touch Production</span>.
           </h1>
 
           <p className="mt-5 max-w-3xl text-lg text-[#94a3b8] leading-relaxed">
+            Your engineers already connect Claude Code, Cursor, and OpenClaw to internal tools over MCP.
             If the organization behind <strong className="text-white">STIGViewer.com</strong> trusted SecRed Knowledge Inc.
-            (d/b/a <strong className="text-white">NouchiX</strong>) to integration-test their REST API and MCP Server beta—and
-            lists us as a <strong className="text-[#d4a934]">Featured Partner</strong>—you can trust our{' '}
-            <strong className="text-white">113-tool KTOS-MCP kernel</strong> and{' '}
-            <strong className="text-[#10b981]">FIPS 204 ML-DSA-87 DAG</strong> to govern your AI agents and CMMC evidence offline.
+            (d/b/a <strong className="text-white">NouchiX</strong>) to integration-test their API and MCP Server beta,
+            you can trust our <strong className="text-white">113-tool KTOS-MCP kernel</strong> and{' '}
+            <strong className="text-[#10b981]">FIPS 204 ML-DSA-87 DAG</strong> to enforce fail-closed{' '}
+            <code className="text-white">@gate(human)</code> approvals offline.
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap items-center gap-5">
             <a
               href={CALENDLY_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-md bg-[#d4a934] px-5 py-3 text-sm font-semibold text-[#080c14] hover:bg-[#e0b846] transition-colors"
+              className="inline-flex items-center gap-2 rounded-md bg-[#00d4ff] px-6 py-3.5 text-sm font-semibold text-[#080c14] hover:opacity-90 transition-opacity"
             >
-              <Calendar className="h-4 w-4" /> Claim Free 15-Min Shadow MCP &amp; SPRS Audit
+              <Calendar className="h-4 w-4" /> Claim Free 15-Min Shadow MCP Audit
             </a>
             <a
-              href={PRO_STRIPE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-md bg-[#00d4ff] px-5 py-3 text-sm font-semibold text-[#080c14] hover:opacity-90 transition-opacity"
+              href="tel:+15185284019"
+              className="font-mono text-sm text-[#e2e8f0] hover:text-[#d4a934] transition-colors"
             >
-              Unlock KTOS-MCP Pro ($19/mo) <ArrowRight className="h-4 w-4" />
+              Call +1-518-528-4019
             </a>
-            <a
-              href="https://www.stigviewer.com/partners"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-md border border-[#23304a] bg-[#0f1420] px-5 py-3 text-sm font-medium text-[#f4f6fa] hover:border-[#00d4ff]/50 transition-colors"
+            <Link
+              href="/cmmc-readiness"
+              className="text-sm text-[#d4a934] hover:underline"
             >
-              Verify STIGViewer Partner Listing <ExternalLink className="h-4 w-4" />
-            </a>
+              Need CMMC Readiness / SPRS Proof? -&gt;
+            </Link>
+          </div>
+
+          <div className="mt-10">
+            <QuickEnquiryForm
+              defaultTopic="Stop Rogue AI Agents (KTOS-MCP Audit)"
+              heading="Request a 15-Minute Shadow MCP & Agent Risk Audit"
+            />
           </div>
 
           {/* Native Interactive 3D Control Plane (Zero external iframe blocking) */}
