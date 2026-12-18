@@ -76,3 +76,4 @@ telemetry-keys/
 keys/root-ceremony/
 PASSPHRASES*.txt
 .env_ascii
+.vercel
