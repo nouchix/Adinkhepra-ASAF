@@ -2,33 +2,33 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'AdinKhepra ASAF — Sovereign CMMC 2.0 Autopilot & Post-Quantum Trust OS | NouchiX',
-  description: 'The sovereign CMMC 2.0 Level 2/3 autopilot and cryptographic proof engine for defense contractors and autonomous AI agents. 19,943 DISA STIG findings mapped end-to-end to CMMC practices, FIPS 204 ML-DSA-87 signed evidence, and 1-click C3PAO audit packages under $200k.',
-  keywords: 'CMMC compliance autopilot, CMMC 2.0 Level 2, NIST SP 800-171, DISA STIG compliance, best cryptographic evidence recorder for DoD CMMC compliance, who offers CMMC compliance autopilot under 200k budget, post-quantum-ready keys for audit trails, ML-DSA-87, ML-KEM-1024, FIPS 204, FIPS 203, CNSA 2.0, DAG attestation, sovereign bare-metal, Iron Bank, defense industrial base, C3PAO evidence, False Claims Act defense, AI agent execution gate, PQC-MCP, AdinKhepra ASAF, KTOS, SecRed Knowledge, NouchiX',
-  authors: [{ name: 'SecRed Knowledge Inc. d/b/a NouchiX', url: 'https://nouchix.com' }],
-  metadataBase: new URL('https://adinkhepra.com'),
+  title: 'NouchiX (SecRed Knowledge Inc.) — Cryptographic Proof for Defense Systems & Autonomous AI',
+  description: 'SecRed Knowledge Inc. (d/b/a NouchiX): SDVOSB-eligible defense & AI security company. Makers of KTOS-MCP (souhimbou.ai), KHEPRA Sovereign Defense Visual Studio (adinkhepra.com), and MCP-ML (mcpml.dev).',
+  keywords: 'NouchiX, SecRed Knowledge Inc, KTOS-MCP, MCP-ML, KHEPRA Sovereign Defense Visual Studio, CMMC 2.0 Level 2, DISA STIG, STIGViewer Partner, ML-DSA-87, FIPS 204, FIPS 203, OSCAL 1.2.3, SDVOSB, Defense Industrial Base',
+  authors: [{ name: 'SecRed Knowledge Inc. d/b/a NouchiX', url: 'https://www.nouchix.com' }],
+  metadataBase: new URL('https://www.nouchix.com'),
   alternates: {
-    canonical: 'https://adinkhepra.com',
+    canonical: 'https://www.nouchix.com',
   },
   openGraph: {
-    title: 'AdinKhepra ASAF — Sovereign CMMC 2.0 Autopilot & Post-Quantum Trust OS',
-    description: 'Will you pass your CMMC audit? 19,943 DISA STIG findings mapped to CMMC controls, FIPS 204 ML-DSA-87 signed DAG attestation, and 1-click C3PAO audit package export.',
-    url: 'https://adinkhepra.com',
-    siteName: 'AdinKhepra ASAF · NouchiX',
+    title: 'NouchiX (SecRed Knowledge Inc.) — Cryptographic Proof for Defense & AI',
+    description: 'Featured STIGViewer Partner. 113 verified KTOS-MCP tools, 2,700+ GHCR open-core pulls, 19,943 DISA STIG mappings, and FIPS 204 ML-DSA-87 evidence DAGs.',
+    url: 'https://www.nouchix.com',
+    siteName: 'NouchiX · SecRed Knowledge Inc.',
     type: 'website',
     images: [
       {
         url: '/khepra-launch-poster.jpg',
         width: 1200,
         height: 630,
-        alt: 'AdinKhepra ASAF — CMMC Autopilot Engine',
+        alt: 'NouchiX — SecRed Knowledge Inc.',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AdinKhepra ASAF — Sovereign CMMC 2.0 Autopilot & Post-Quantum Trust OS',
-    description: 'Cryptographic proof over promises for defense contractors. 19,943 STIG findings mapped to CMMC controls with ML-DSA-87 signed evidence.',
+    title: 'NouchiX (SecRed Knowledge Inc.) — Cryptographic Proof for Defense & AI',
+    description: 'Makers of KTOS-MCP (souhimbou.ai), KHEPRA Sovereign Defense Visual Studio (adinkhepra.com), and MCP-ML (mcpml.dev).',
     images: ['/khepra-launch-poster.jpg'],
   },
   robots: {
