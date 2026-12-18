@@ -192,7 +192,7 @@ export default function NouchiXCorporatePage() {
           {/* Interactive Live Proof Simulator + Real Console Screenshot */}
           <LiveProofSimulator />
           <div className="mt-8 rounded-xl border border-[#23304a] bg-[#0f1420] overflow-hidden shadow-xl">
-            <img src="/cmmc-dag-ui.png" alt="KHEPRA Sovereign Defense Visual Studio — Live CMMC & DAG Console" className="w-full h-auto block" />
+            <img src="/khepra-studio-console-capture.png" alt="KHEPRA Sovereign Defense Visual Studio — Live CMMC & DAG Console" className="w-full h-auto block" />
             <div className="px-4 py-2.5 border-t border-[#23304a] flex flex-wrap justify-between font-mono text-[11px] text-[#94a3b8]">
               <span>LIVE CONSOLE CAPTURE // KHEPRA SOVEREIGN DEFENSE VISUAL STUDIO (CMMC L2 + ML-DSA-87 DAG)</span>
               <a href="https://adinkhepra.com" className="text-[#d4a934] hover:underline">Open Studio -&gt;</a>
