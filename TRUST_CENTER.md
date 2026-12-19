@@ -128,7 +128,7 @@ and `aws-govcloud/DEPLOYMENT_SECURITY_CHECKLIST.md`. It is additionally publishe
 **machine-readable OSCAL**:
 
 - **Component definition** — the KHEPRA Tool → Control mapping (roadmap §4) rendered
-  as an OSCAL 1.1.2 `component-definition` by `pkg/evidence/oscal.go`. Each of the 14
+  as an OSCAL 1.2.3 `component-definition` by `pkg/evidence/oscal.go`. Each of the 14
   KHEPRA tools is a documented component with explicit control-satisfaction claims.
 - **Assessment results** — every scan finding rendered as an OSCAL `assessment-results`
   document, mapped to NIST 800-171 / 800-53 control IDs, sealed to the KHEPRA DAG.

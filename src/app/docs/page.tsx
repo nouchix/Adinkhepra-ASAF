@@ -743,7 +743,7 @@ func main() {
                 <p className="text-sm text-slate-300">
                   {activeId === 'domain-writegate' && 'Enforces strict cryptographic write gating, human approval thresholds, and automated Non-Human Identity lifecycle audits.'}
                   {activeId === 'domain-discovery' && 'Autonomous local and tactical perimeter network reconnaissance, device OS fingerprinting, and asset classification.'}
-                  {activeId === 'domain-compliance' && 'Full multi-framework STIG and CMMC compliance validator with embedded 36,195 cross-framework mappings.'}
+                  {activeId === 'domain-compliance' && 'Full multi-framework STIG and CMMC compliance validator with embedded 35,768 cross-framework mappings.'}
                   {activeId === 'domain-trustos' && 'Core sovereign identity primitives: Agent registration, AEO ledger replay, trust scoring, and dual-anchoring.'}
                   {activeId === 'domain-ouroboros' && 'Continuous automated eyes monitoring file integrity (FIM), WAF traffic, STIG posture, and behavioral drift.'}
                   {activeId === 'domain-soar' && 'Executive Godfather business impact reports, autonomous SOAR playbook execution, and evolutionary incident response.'}
@@ -983,7 +983,7 @@ export WRITEGATE_MODE=&quot;strict&quot;</pre>
                     <span className="text-[#00d4ff]">Chapter 1:</span> Four-Layer Sovereign Architecture
                   </h3>
                   <p className="text-slate-400 leading-relaxed font-sans">
-                    KTOS enforces strict sovereign separation across Layer 4 (KTOS-MCP Master-Kernel), Layer 3a (KTOS CMMC Hub &amp; Fleet Engine), Layer 3b (KTOS Agentic SOC), Layer 2 (Shared Trust Substrate with 36,195 STIG/CMMC mappings), and Layer 1 (KHEPRA Protocol, USPTO #73565085).
+                    KTOS enforces strict sovereign separation across Layer 4 (KTOS-MCP Master-Kernel), Layer 3a (KTOS CMMC Hub &amp; Fleet Engine), Layer 3b (KTOS Agentic SOC), Layer 2 (Shared Trust Substrate with 35,768 STIG/CMMC mappings), and Layer 1 (KHEPRA Protocol, USPTO #73565085).
                   </p>
                 </div>
 

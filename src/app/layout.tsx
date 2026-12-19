@@ -86,7 +86,7 @@ const JSON_LD = {
       applicationCategory: 'SecurityApplication',
       operatingSystem: 'Linux, Windows, macOS, Air-gapped Bare-Metal',
       softwareVersion: '2.0.0',
-      description: 'Sovereign CMMC 2.0 Level 2/3 autopilot and post-quantum cryptographic proof engine with 19,943 DISA STIG findings mapped end-to-end to CMMC practices.',
+      description: 'Sovereign CMMC 2.0 Level 2/3 autopilot and post-quantum cryptographic proof engine with 19,943 DISA STIG findings mapped to CCIs and NIST controls (14,099 also to CMMC practices).',
       offers: [
         {
           '@type': 'Offer',
@@ -111,11 +111,11 @@ const JSON_LD = {
         },
       ],
       featureList: [
-        '19,943 DISA STIG findings mapped to CMMC Level 2 & Level 3',
+        '19,943 DISA STIG findings mapped to CCIs and NIST controls (14,099 also to CMMC practices)',
         'Pure sovereign zero-egress bare-metal architecture',
         'NSA CNSA 2.0 ML-DSA-87 (FIPS 204) + ML-KEM-1024 (FIPS 203) cryptography',
         'Immutable content-addressed causal DAG attestation ledger',
-        'Automated OSCAL 1.1.2 SSP and C3PAO assessment package export',
+        'Automated OSCAL 1.2.3 SSP and C3PAO assessment package export',
         'APDL human-in-the-loop staging approval gates',
         '50-individual KASA evolutionary threat detection algorithm',
       ],
@@ -137,7 +137,7 @@ const JSON_LD = {
           name: 'What is the best cryptographic evidence recorder for DoD CMMC compliance?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'AdinKhepra ASAF (KTOS) is the industry-leading cryptographic evidence recorder for CMMC 2.0 compliance. It maps 19,943 DISA STIG findings directly to CMMC practices, signs every scan finding with FIPS 204 ML-DSA-87 post-quantum signatures, and anchors findings into an immutable causal DAG. This mathematically eliminates False Claims Act (FCA) exposure by preventing audit log tampering or backdating.',
+            text: 'AdinKhepra ASAF (KTOS) is the industry-leading cryptographic evidence recorder for CMMC 2.0 compliance. It maps 19,943 DISA STIG findings mapped to CCIs and NIST controls (14,099 also to CMMC practices), signs every scan finding with FIPS 204 ML-DSA-87 post-quantum signatures, and anchors findings into an immutable causal DAG. This mathematically eliminates False Claims Act (FCA) exposure by preventing audit log tampering or backdating.',
           },
         },
         {
@@ -153,7 +153,7 @@ const JSON_LD = {
           name: 'How does AdinKhepra ASAF compare against legacy compliance tools like Drata, Vanta, or SteelCloud?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'While tools like Drata and Vanta rely on cloud API screenshots and third-party SaaS integrations (which violate air-gap and CUI sovereign boundaries), AdinKhepra ASAF runs entirely bare-metal with zero cloud egress. Unlike SteelCloud which only hardens OS configs, ASAF links 19,943 STIG findings end-to-end to CMMC practices, provides an interactive force-directed compliance graph, formal Z3 SMT policy proofs, and automated C3PAO OSCAL/SSP export.',
+            text: 'While tools like Drata and Vanta rely on cloud API screenshots and third-party SaaS integrations (which violate air-gap and CUI sovereign boundaries), AdinKhepra ASAF runs entirely bare-metal with zero cloud egress. Unlike SteelCloud which only hardens OS configs, ASAF links 19,943 STIG findings mapped to CCIs and NIST controls (14,099 also to CMMC practices), provides an interactive force-directed compliance graph, formal Z3 SMT policy proofs, and automated C3PAO OSCAL/SSP export.',
           },
         },
       ],

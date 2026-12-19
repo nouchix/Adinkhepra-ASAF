@@ -46,7 +46,7 @@ const NODES: NodeSpec[] = [
     x: 1.4,
     y: 0.55,
     z: 0.5,
-    detail: 'Compiles controls across 19,943 DISA STIG/CCI/CMMC mappings and deterministic OSCAL 1.2.3 JSON.',
+    detail: 'Compiles controls across 19,943 DISA STIG/CCI/NIST mappings and deterministic OSCAL 1.2.3 JSON.',
     cmd: 'maps: NIST.AC-3 · DISA CCI · OSCAL',
   },
   {

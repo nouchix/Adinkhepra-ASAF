@@ -944,7 +944,7 @@ This appendix records every place where this revision departs from the earlier o
 | **D-9** | **Component numbering** differed between the figure and the component list. | Reconciled in Table 3.1. |
 | **D-10** | **"Court-admissible" and "mathematically".** | Withdrawn (§4.4, §10.3). |
 | **D-11** | **"100% pass" and "zero bypass"** phrasing. | Restated against a defined battery (§12.2). |
-| **D-12** | **STIG rule count** (19,943 vs 28,639). | **Resolved.** Canonical database contains **19,943 DISA STIG findings mapped end-to-end to CMMC practices** (`CCI_STIG_NIST_CMMC_Complete.csv`), derived from 36,195 relational rows and 25,185 unique control keys. The 28,639 count is the raw row count of `STIG_CCI_Map.csv` prior to deduplication. |
+| **D-12** | **STIG rule count** (19,943 vs 28,639). | **Resolved.** Canonical database contains **19,943 DISA STIG findings mapped to CCIs and NIST controls (14,099 also to CMMC practices)** (`CCI_STIG_NIST_CMMC_Complete.csv`), derived from 35,768 relational records and 25,185 unique control keys. The 28,639 count is the raw row count of `STIG_CCI_Map.csv` prior to deduplication. |
 | **D-13** | **Document date.** The outline is dated 08 October 2026 and this revision keeps that date. | No action. |
 | **D-14** | Link targets in the outline pointed at a local Windows path (`C:\Users\intel\...`). | Replaced with repository-relative references (Appendix E). |
 

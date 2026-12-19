@@ -28,7 +28,7 @@ export default function CmmcReadinessPage() {
           </h1>
           <p className="text-lg text-[#94a3b8] leading-relaxed">
             Public DOJ False Claims Act settlements (MORSE Corp $4.6M, Aerojet Rocketdyne $9M) show the cost of
-            unverified SPRS attestations. Run 14-OS DISA STIG checks mapped across 19,943 CMMC/CCI rows and export
+            unverified SPRS attestations. Run 14-OS DISA STIG checks mapped across 19,943 STIG-to-CCI rows (14,099 with CMMC practices) and export
             OSCAL 1.2.3 + eMASS evidence packages sealed with ML-DSA-87.
           </p>
           <div className="pt-2">

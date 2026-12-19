@@ -211,7 +211,7 @@ export default function WhitepaperPage() {
             {[
               { label: 'ML-DSA-65 attestation', detail: 'On every MCP tool call — tamper-evident DAG chain from session initiation through completion' },
               { label: 'Offline license validation', detail: 'ML-DSA-65 signed license.adinkhepra files — fully air-gap compatible, zero external validation calls' },
-              { label: '19,943 mapped STIG findings', detail: 'DISA STIG findings mapped end-to-end to CMMC practices in-container — no external database calls in any mode' },
+              { label: '19,943 mapped STIG findings', detail: 'DISA STIG findings mapped to CCIs and NIST controls (14,099 also to CMMC practices) in-container — no external database calls in any mode' },
               { label: 'Iron Bank compatible', detail: 'Dockerfile.ironbank implements DoD Container Hardening Guide — submitted to Repo One' },
             ].map((f, i) => (
               <div key={i} className="flex items-start gap-3 p-4 rounded-xl border border-slate-800/60 bg-slate-900/30">
@@ -233,7 +233,7 @@ export default function WhitepaperPage() {
               </tr></thead>
               <tbody>
                 {[
-                  ['CCI_STIG_NIST_CMMC_Complete.csv', '19,943', 'DISA STIG findings mapped end-to-end to CMMC practices'],
+                  ['CCI_STIG_NIST_CMMC_Complete.csv', '19,943', 'DISA STIG findings mapped to CCIs and NIST controls (14,099 also to CMMC practices)'],
                   ['Canonical Baseline', '19,943', 'Embedded in binary via embed.FS'],
                 ].map(([f, r, c], i) => (
                   <tr key={i} className={`border-b border-white/5 ${i === 1 ? 'text-[#e5a54b] font-bold' : 'text-slate-300'}`}>

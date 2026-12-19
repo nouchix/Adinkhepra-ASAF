@@ -44,7 +44,7 @@ Layer 3a│ KTOS CMMC Hub & Fleet   │ CMMC Autopilot Engine & Sovereign osquer
 Layer 3b│ KTOS Agentic SOC        │ Sovereign AI Security Architect & Flight Recorder.
         │ (SouHimBou AI)          │ $0 / $499 / $2,999/mo self-serve. souhimbou.ai
 ────────┼─────────────────────────┼──────────────────────────────────────────────────
-Layer 2 │ Shared Trust Substrate  │ 36,195 cross-framework compliance mappings
+Layer 2 │ Shared Trust Substrate  │ 35,768 cross-framework compliance mappings
         │                         │ ML-DSA-65 / Kyber-1024 PQC (Cloudflare CIRCL)
         │                         │ Immutable DAG attestation & Adinkra symbolic grammar
 ────────┼─────────────────────────┼──────────────────────────────────────────────────
@@ -115,7 +115,7 @@ This repository hosts the **Next.js 16 Production Web Application & Sovereign Fl
 
 ## ⚡ Core Capabilities
 
-### 1. 36,195 Cross-Framework Embedded Mappings
+### 1. 35,768 Cross-Framework Embedded Mappings
 All mappings are embedded directly into compiled binaries using Go `embed.FS` (zero internet lookups required):
 - `28,639` rows: DISA STIG → Common Configuration Identifiers (CCI)
 - `7,433` rows: CCI → NIST SP 800-53 Rev 5

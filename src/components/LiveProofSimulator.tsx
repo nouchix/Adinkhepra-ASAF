@@ -26,7 +26,7 @@ const SCENARIOS = [
   --profile rhel10-v1r2 --enclave scif-alpha
 $ adinkhepra export --format oscal,emass`,
     res: `[OPENCONTROLS] CKLB + JSON-LD snapshot_id=v1r2
-  Mappings:   19,943 DISA STIG / CCI / CMMC rows
+  Mappings:   19,943 DISA STIG / CCI / NIST rows (14,099 with CMMC practices)
   Export:     oscal-1.2.3.json + emass-import.xml
   Signature:  ML-DSA-87 (FIPS 204) · 0 egress`,
   },

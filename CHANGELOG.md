@@ -5,6 +5,14 @@ Development history: [EtherVerseCodeMate/giza-cyber-shield](https://github.com/E
 
 ---
 
+## Unreleased — 2026-12-19
+
+### Corrected
+- **Mapping counts.** The figures 36,195 and 25,185 did not reproduce: they came from line counts (quoted CSV fields contain newlines) and an unmatched column. Parsed as CSV records the three crosswalk files total 35,768 (STIG_CCI_Map 28,173; CCI_to_NIST53 7,432; NIST53_to_171 163). Unique STIG IDs 19,943; unique CCIs 5,120; loader index keys 39,409 (full ID plus base SV id).
+- **CMMC mapping claim.** 19,943 STIG findings map to CCIs and NIST controls; 14,099 of them also carry a CMMC practice. "Mapped end-to-end to CMMC" was removed from product copy, docs and metadata.
+- **OSCAL version.** The evidence exporter now emits OSCAL 1.2.3 (was 1.1.2), matching the MCP-ML exporter. Its component-definition validates against the NIST 1.2.3 schema. Assessment-results was not schema-validated (no schema in the tree).
+
+---
 ## v1.1.0 — 2026-06-30
 
 **TRL10 Security Hardening + Sovereign Auth + Full Sovereign Stack**
