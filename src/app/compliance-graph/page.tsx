@@ -265,11 +265,26 @@ export default function ComplianceGraphPage() {
         <div className="flex-1 relative bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#0d1c33] via-[#050c16] to-[#050c16]">
           <LiveDAGDemo onNodeClick={setSelectedNode} selectedNode={selectedNode} dagData={dagData} />
           
-          <div className="absolute bottom-6 left-6 pointer-events-none bg-[#050c16]/80 backdrop-blur p-3 rounded-xl border border-slate-800">
+          <div className="absolute bottom-6 left-6 pointer-events-none bg-[#050c16]/85 backdrop-blur p-3 rounded-xl border border-slate-800">
             <div className="text-[9px] font-mono text-slate-500 uppercase tracking-widest mb-2">Controls Mapped</div>
             <div className="flex items-center gap-2">
               <span className="text-[#06b6d4] font-bold text-lg">{dagData.meta.controls_mapped}</span>
               <span className="text-slate-400 text-xs">/ 110 (CMMC L2)</span>
+            </div>
+          </div>
+
+          <div className="absolute bottom-6 right-6 pointer-events-none bg-[#050c16]/85 backdrop-blur p-3.5 rounded-xl border border-slate-800 max-w-xs">
+            <div className="text-[9px] font-mono text-slate-400 uppercase tracking-widest mb-2">DAG Legend &amp; Relationships</div>
+            <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-[11px] font-mono text-slate-300">
+              <div className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-[#818cf8]" /> [01] Prompt / Session</div>
+              <div className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-[#e5a54b]" /> [02] MCP Tool Call</div>
+              <div className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-[#cc2a36]" /> [03] CAT I Finding</div>
+              <div className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-[#f97316]" /> [03] CAT II Finding</div>
+              <div className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-[#22c55e]" /> [04] APDL Control</div>
+              <div className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-[#06b6d4]" /> [05] ML-DSA-87 Attest</div>
+            </div>
+            <div className="mt-2 pt-2 border-t border-slate-800 text-[10px] font-mono text-slate-400">
+              Particles flow parent → child along ML-DSA-87 signed evidence edges.
             </div>
           </div>
         </div>
