@@ -189,6 +189,15 @@ export default function NouchiXCorporatePage() {
           {/* Native Interactive 3D Control Plane (Zero external iframe blocking) */}
           <ControlPlane3D />
 
+          {/* Annotated Enterprise Control-Plane Architecture Diagram */}
+          <div className="mt-8 rounded-xl border border-[#23304a] bg-[#0f1420] overflow-hidden shadow-xl">
+            <img src="/mcpml-control-plane-enterprise.png" alt="MCP-ML & KTOS-MCP Sovereign Control Plane Architecture" className="w-full h-auto block" />
+            <div className="px-4 py-2.5 border-t border-[#23304a] flex flex-wrap justify-between font-mono text-[11px] text-[#94a3b8]">
+              <span>ENTERPRISE ARCHITECTURE // [01] AGENT HOST -&gt; [02] @gate(human) -&gt; [03] APDL/OSCAL 1.2.3 -&gt; [04] ML-DSA-87 DAG</span>
+              <a href="https://mcpml.dev" className="text-[#00d4ff] hover:underline">Read SDSS Spec -&gt;</a>
+            </div>
+          </div>
+
           {/* Interactive Live Proof Simulator + Real Console Screenshot */}
           <LiveProofSimulator />
           <div className="mt-8 rounded-xl border border-[#23304a] bg-[#0f1420] overflow-hidden shadow-xl">

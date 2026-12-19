@@ -84,10 +84,10 @@ const NODES: NodeSpec[] = [
   },
 ]
 
-const EDGES: [number, number][] = [
-  [0, 1], [1, 2], [2, 3], [3, 0],
-  [0, 4], [4, 1], [2, 5], [5, 3],
-  [4, 3], [1, 5],
+const EDGES: [number, number, string][] = [
+  [0, 1, 'JSON-RPC'], [1, 2, 'gaterules/v1'], [2, 3, 'OSCAL + Hash'],
+  [0, 4, 'WAF Inspect'], [4, 1, 'Containment'], [2, 5, 'CKLB + JSON-LD'],
+  [5, 3, 'Sign Envelope'], [4, 3, 'Audit Receipt'],
 ]
 
 export function ControlPlane3D() {
@@ -148,20 +148,36 @@ export function ControlPlane3D() {
         }
       })
 
-      // Draw edges + animated data packets
-      EDGES.forEach(([a, b], idx) => {
+      // Draw edges + directional arrows + relationship labels + animated data packets
+      EDGES.forEach(([a, b, rel], idx) => {
         const p1 = projected[a]
         const p2 = projected[b]
         ctx.beginPath()
         ctx.moveTo(p1.sx, p1.sy)
         ctx.lineTo(p2.sx, p2.sy)
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)'
-        ctx.lineWidth = 1.25
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.32)'
+        ctx.lineWidth = 1.3
         ctx.stroke()
+
+        const ang = Math.atan2(p2.sy - p1.sy, p2.sx - p1.sx)
+        const ax = p2.sx - Math.cos(ang) * 16
+        const ay = p2.sy - Math.sin(ang) * 16
+        ctx.beginPath()
+        ctx.moveTo(ax, ay)
+        ctx.lineTo(ax - Math.cos(ang - 0.45) * 7, ay - Math.sin(ang - 0.45) * 7)
+        ctx.lineTo(ax - Math.cos(ang + 0.45) * 7, ay - Math.sin(ang + 0.45) * 7)
+        ctx.closePath()
+        ctx.fillStyle = p2.node.color
+        ctx.fill()
+
+        ctx.font = '500 9.5px "JetBrains Mono", ui-monospace, monospace'
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.85)'
+        ctx.textAlign = 'center'
+        ctx.fillText(rel, (p1.sx + p2.sx) * 0.5, (p1.sy + p2.sy) * 0.5 - 3)
 
         const k = (pulse + idx * 0.17) % 1
         ctx.beginPath()
-        ctx.arc(p1.sx + (p2.sx - p1.sx) * k, p1.sy + (p2.sy - p1.sy) * k, 2.4, 0, Math.PI * 2)
+        ctx.arc(p1.sx + (p2.sx - p1.sx) * k, p1.sy + (p2.sy - p1.sy) * k, 2.5, 0, Math.PI * 2)
         ctx.fillStyle = p2.node.color
         ctx.fill()
       })
@@ -192,6 +208,27 @@ export function ControlPlane3D() {
         ctx.textAlign = 'center'
         ctx.fillText(p.node.label, p.sx, p.sy - r - 8)
       }
+
+      const legendItems: [string, string][] = [
+        ['#00d4ff', 'Wire/ID'],
+        ['#ef4444', '@gate'],
+        ['#d4a934', 'APDL/OSCAL'],
+        ['#10b981', 'ML-DSA-87 DAG'],
+        ['#a855f7', 'lmgate/WAF'],
+      ]
+      ctx.font = '500 10px "JetBrains Mono", ui-monospace, monospace'
+      ctx.textAlign = 'left'
+      let lx = 14
+      const ly = h - 14
+      legendItems.forEach(([c, txt]) => {
+        ctx.beginPath()
+        ctx.arc(lx + 4, ly - 3, 4, 0, Math.PI * 2)
+        ctx.fillStyle = c
+        ctx.fill()
+        ctx.fillStyle = '#94a3b8'
+        ctx.fillText(txt, lx + 12, ly)
+        lx += ctx.measureText(txt).width + 26
+      })
 
       ctx.restore()
       animId = requestAnimationFrame(render)
