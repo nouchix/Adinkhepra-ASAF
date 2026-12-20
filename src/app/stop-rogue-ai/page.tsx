@@ -56,6 +56,17 @@ export default function StopRogueAiPage() {
           ))}
         </div>
 
+        <div className="rounded-xl border border-[#23304a] bg-[#0f1420] overflow-hidden shadow-xl">
+          <img
+            src="/diag-02-agentic-soc-spline.png"
+            alt="DIAG-02 Sovereign Agentic SOC & Fail-Closed MCP Gate"
+            className="w-full h-auto block"
+          />
+          <div className="px-4 py-2.5 border-t border-[#23304a] font-mono text-[11px] text-[#94a3b8]">
+            DIAG-02 // [01] AGENT EDGE -&gt; [02] LMGATE + SEKHEM WAF -&gt; [03] KTOS-MCP -&gt; [04] ML-DSA-87 DAG
+          </div>
+        </div>
+
         <QuickEnquiryForm
           defaultTopic="Stop Rogue AI Agents (KTOS-MCP Audit)"
           heading="Book Your Free Shadow MCP & Agent Risk Audit"

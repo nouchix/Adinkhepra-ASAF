@@ -56,6 +56,17 @@ export default function CmmcReadinessPage() {
           ))}
         </div>
 
+        <div className="rounded-xl border border-[#23304a] bg-[#0f1420] overflow-hidden shadow-xl">
+          <img
+            src="/diag-03-cmmc-airgap-spline.png"
+            alt="DIAG-03 Bilateral CMMC L2 / DISA STIG Air-Gap & SPRS Proof Engine"
+            className="w-full h-auto block"
+          />
+          <div className="px-4 py-2.5 border-t border-[#23304a] font-mono text-[11px] text-[#94a3b8]">
+            DIAG-03 // [01] STIGVIEWER CKLB -&gt; [02] AIR-GAP FLEET -&gt; [03] APDL + HITL -&gt; [04] SPRS / EMASS BINDER
+          </div>
+        </div>
+
         <QuickEnquiryForm
           defaultTopic="CMMC Readiness & SPRS Proof"
           heading="Request a 15-Min CMMC Readiness & SPRS Walkthrough"

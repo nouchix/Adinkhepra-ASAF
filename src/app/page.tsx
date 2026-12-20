@@ -207,6 +207,34 @@ export default function NouchiXCorporatePage() {
               <a href="https://adinkhepra.com" className="text-[#d4a934] hover:underline">Open Studio -&gt;</a>
             </div>
           </div>
+
+          {/* Stack-Wide Spline Architecture Suite */}
+          <div className="mt-10 grid md:grid-cols-2 gap-6">
+            <div className="rounded-xl border border-[#23304a] bg-[#0f1420] overflow-hidden shadow-xl">
+              <img src="/diag-05-four-layer-stack-spline.png" alt="DIAG-05 Four-Layer KHEPRA Protocol Reference Stack" className="w-full h-auto block" />
+              <div className="px-4 py-2.5 border-t border-[#23304a] font-mono text-[11px] text-[#94a3b8]">
+                DIAG-05 // FOUR-LAYER KHEPRA STACK (CHANNEL → ENGINES → PQC &amp; DAG KERNEL)
+              </div>
+            </div>
+            <div className="rounded-xl border border-[#23304a] bg-[#0f1420] overflow-hidden shadow-xl">
+              <img src="/diag-02-agentic-soc-spline.png" alt="DIAG-02 Sovereign Agentic SOC & Fail-Closed MCP Gate" className="w-full h-auto block" />
+              <div className="px-4 py-2.5 border-t border-[#23304a] font-mono text-[11px] text-[#94a3b8]">
+                DIAG-02 // SOVEREIGN AGENTIC SOC (LMGATE + SEKHEM WAF + KTOS-MCP + DAG)
+              </div>
+            </div>
+            <div className="rounded-xl border border-[#23304a] bg-[#0f1420] overflow-hidden shadow-xl">
+              <img src="/diag-03-cmmc-airgap-spline.png" alt="DIAG-03 Bilateral CMMC L2 / DISA STIG Air-Gap & SPRS Proof Engine" className="w-full h-auto block" />
+              <div className="px-4 py-2.5 border-t border-[#23304a] font-mono text-[11px] text-[#94a3b8]">
+                DIAG-03 // BILATERAL CMMC L2 &amp; STIGVIEWER AIR-GAP PROOF ENGINE
+              </div>
+            </div>
+            <div className="rounded-xl border border-[#23304a] bg-[#0f1420] overflow-hidden shadow-xl">
+              <img src="/diag-07-multi-os-fleet-spline.png" alt="DIAG-07 Multi-OS Fleet & Hub-and-Spoke Topology (14 OS)" className="w-full h-auto block" />
+              <div className="px-4 py-2.5 border-t border-[#23304a] font-mono text-[11px] text-[#94a3b8]">
+                DIAG-07 // MULTI-OS FLEET TOPOLOGY (WINDOWS, LINUX, FREEBSD/PFSENSE)
+              </div>
+            </div>
+          </div>
         </section>
 
         {/* PAIN POINTS */}
