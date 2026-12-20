@@ -119,6 +119,7 @@ export default function NouchiXCorporatePage() {
           <nav className="flex flex-wrap items-center gap-5 text-sm text-[#94a3b8]">
             <a href="#pain-points" className="hover:text-white transition-colors">Why NouchiX</a>
             <a href="#stigviewer-proof" className="hover:text-[#00d4ff] transition-colors">STIGViewer Proof</a>
+            <Link href="/team" className="hover:text-white transition-colors">Founder &amp; Team</Link>
             <a href="https://www.souhimbou.ai" className="hover:text-[#00d4ff] transition-colors">KTOS-MCP SaaS</a>
             <a href="https://adinkhepra.com" className="hover:text-[#d4a934] transition-colors">KHEPRA Sovereign Defense Visual Studio</a>
             <a href="https://mcpml.dev" className="hover:text-[#10b981] transition-colors">MCP-ML</a>
