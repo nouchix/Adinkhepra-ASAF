@@ -807,7 +807,7 @@ func main() {
                   Authentication & Licensing Architecture
                 </h1>
                 <p className="text-sm text-slate-300 leading-relaxed">
-                  KTOS enforces an asymmetric post-quantum licensing and authorization model anchored by <strong>FIPS 204 ML-DSA-65</strong> signatures, with CRYSTALS-Kyber-1024 (pre-standard; FIPS 203 ML-KEM-1024 migration in progress) key encapsulation.
+                  KTOS enforces an asymmetric post-quantum licensing and authorization model anchored by <strong>FIPS 204 ML-DSA-87</strong> signatures, with FIPS 203 ML-KEM-1024 key encapsulation via Go stdlib.
                 </p>
               </div>
 
