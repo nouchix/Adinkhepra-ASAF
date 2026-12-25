@@ -66,7 +66,7 @@ const PRODUCT_DOORS = [
     domain: 'souhimbou.ai',
     title: 'KTOS-MCP & Agentic SOC',
     price: '$0 Community · $19/mo Pro · $499/mo Platform',
-    desc: '113 verified MCP tools behind fail-closed runtime gates, lmgate agent containment, and offline-verifiable ML-DSA-87 flight records.',
+    desc: '120 verified MCP tools behind fail-closed runtime gates, lmgate agent containment, and offline-verifiable ML-DSA-87 flight records.',
     primaryCta: 'Launch KTOS-MCP SaaS',
     primaryHref: 'https://www.souhimbou.ai',
     secondaryCta: 'Upgrade Pro ($19/mo)',
@@ -99,7 +99,7 @@ const PRODUCT_DOORS = [
 const PRICING_SUMMARY = [
   { tier: 'Community', price: '$0', desc: '14 open-core PQC & flight tools (pqc-khepra-mcp)', href: 'https://www.souhimbou.ai/pricing', cta: 'Deploy Free' },
   { tier: 'Pro', price: '$19/mo', desc: 'Shadow AI scan, Godfather risk report, SBOM, FIM', href: PRO_STRIPE_URL, cta: 'Checkout Pro', highlight: true },
-  { tier: 'Platform', price: '$499/mo', desc: 'All 113 KTOS-MCP tools, 14-OS STIG, lmgate', href: CALENDLY_URL, cta: 'Book Onboarding' },
+  { tier: 'Platform', price: '$499/mo', desc: 'All 120 KTOS-MCP tools, 14-OS STIG, lmgate', href: CALENDLY_URL, cta: 'Book Onboarding' },
   { tier: 'Enterprise', price: '$2,999/mo', desc: 'Multi-enclave Fleet C2 + OSCAL 1.2.3 + SLA', href: CALENDLY_URL, cta: 'Book Briefing' },
   { tier: 'Sovereign', price: 'Custom', desc: 'Disconnected SCIF (-tags airgap) + CKLB bundles', href: CALENDLY_URL, cta: 'Request PO' },
 ]

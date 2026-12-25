@@ -7,7 +7,6 @@ import {
   addAssets,
   getAssets,
   generatePqcAttestation,
-  GROFF_NETWORKS_25_LAB,
   CMMCCategory
 } from '@/lib/fleet/fleet-store'
 
@@ -42,19 +41,19 @@ export async function POST(req: NextRequest) {
     const rawBody = await req.json()
     let endpoints: EndpointInput[] = []
 
-    // Check if user requested the canonical 25-endpoint Groff Networks MSP lab
+    // Zero seeded/sample assets: only real operator-supplied endpoints are enrolled.
     if (rawBody.loadSample === true) {
-      endpoints = GROFF_NETWORKS_25_LAB.map((item) => ({
-        ...item,
-        targetEnclave: rawBody.targetEnclave || 'Groff-MSP-Enclave'
-      }))
+      return NextResponse.json(
+        { ok: false, message: 'Sample lab topologies are disabled. Supply real endpoints via "endpoints" or "csv".' },
+        { status: 400 }
+      )
     } else if (Array.isArray(rawBody.endpoints)) {
       endpoints = rawBody.endpoints
     } else if (typeof rawBody.csv === 'string' && rawBody.csv.trim()) {
       endpoints = parseAndSanitizeCsv(rawBody.csv)
     } else {
       return NextResponse.json(
-        { ok: false, message: 'Invalid request: Expected "endpoints" array, "csv" string, or "loadSample: true".' },
+        { ok: false, message: 'Invalid request: Expected "endpoints" array, "csv" string.' },
         { status: 400 }
       )
     }
@@ -75,7 +74,7 @@ export async function POST(req: NextRequest) {
 
     const enrolledAssets: FleetAsset[] = []
     const rejectedEndpoints: { host: string; rule: string; reason: string }[] = []
-    const targetEnclave = rawBody.targetEnclave || 'Groff-MSP-Enclave'
+    const targetEnclave = rawBody.targetEnclave || 'Default-Enclave'
 
     for (const ep of endpoints) {
       const cleanHost = String(ep.host || '').trim()
@@ -159,7 +158,7 @@ export async function POST(req: NextRequest) {
       },
       assets: enrolledAssets,
       rejected: rejectedEndpoints,
-      message: `Successfully processed ${endpoints.length} endpoint(s): ${enrolledAssets.length} enrolled with ML-DSA-65 signatures into ${targetEnclave}.`
+      message: `Successfully processed ${endpoints.length} endpoint(s): ${enrolledAssets.length} enrolled with SHA3-256 content digests (unsigned; ML-DSA-87 signing runs in the ktos-mcp binary) into ${targetEnclave}.`
     })
 
     const { fingerprint } = generateSpectralFingerprint(responsePayload, 'asaf-bulk-enroll')

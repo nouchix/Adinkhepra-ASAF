@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
 
-const ENROLLMENT_SECRET = process.env.KHEPRA_FLEET_SECRET || 'sec-khepra-msp-lab-2026'
 
 export async function GET(req: NextRequest) {
   const osType = req.nextUrl.searchParams.get('os') || 'windows'
@@ -9,13 +8,14 @@ export async function GET(req: NextRequest) {
   if (osType.toLowerCase() === 'windows') {
     const psScript = `# ==============================================================================
 # NouchiX-Fleet — Sovereign Agent Deployment (Windows)
-# Enclave: Groff-MSP-Enclave | Patent Pending
+# Enclave: Default-Enclave | Patent Pending
 # ==============================================================================
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $ErrorActionPreference = "Stop"
 
 $HubUrl = "${hubUrl}"
-$Token = "${ENROLLMENT_SECRET}"
+$Token = $env:KHEPRA_FLEET_TOKEN
+if (-not $Token) { Write-Error "Set KHEPRA_FLEET_TOKEN (issued out-of-band by your hub operator) before running."; exit 1 }
 $Hostname = $env:COMPUTERNAME
 $IP = (Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.InterfaceAlias -notmatch "Loopback|vEthernet" } | Select-Object -First 1).IPAddress
 if (-not $IP) { $IP = "127.0.0.1" }
@@ -33,7 +33,7 @@ $EnrollPayload = @{
     os = $OS
     arch = $Arch
     kernelVersion = $Kernel
-    enclave = "Groff-MSP-Enclave"
+    enclave = "Default-Enclave"
 } | ConvertTo-Json
 
 try {
@@ -58,12 +58,12 @@ try {
   const shScript = `#!/usr/bin/env bash
 # ==============================================================================
 # NouchiX-Fleet — Sovereign Agent Deployment (Linux / macOS)
-# Enclave: Groff-MSP-Enclave | Patent Pending
+# Enclave: Default-Enclave | Patent Pending
 # ==============================================================================
 set -euo pipefail
 
 HUB_URL="${hubUrl}"
-TOKEN="${ENROLLMENT_SECRET}"
+TOKEN="\${KHEPRA_FLEET_TOKEN:?Set KHEPRA_FLEET_TOKEN (issued out-of-band by your hub operator)}"
 HOSTNAME=$(hostname)
 IP=$(hostname -I 2>/dev/null | awk '{print $1}' || echo "127.0.0.1")
 OS=$(uname -s -r)
@@ -80,7 +80,7 @@ PAYLOAD=$(cat <<EOF
   "os": "\${OS}",
   "arch": "\${ARCH}",
   "kernelVersion": "\${OS}",
-  "enclave": "Groff-MSP-Enclave"
+  "enclave": "Default-Enclave"
 }
 EOF
 )

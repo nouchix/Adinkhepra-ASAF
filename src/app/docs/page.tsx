@@ -495,7 +495,7 @@ func main() {
                 <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
                   <h4 className="font-bold text-emerald-400 mb-1">KTOS Defensive Countermeasures</h4>
                   <p className="text-slate-400 font-sans text-xs leading-relaxed">
-                    Zero-Trust execution via ML-DSA-65 signed Agent Passports, Strict WriteGate AST parsing, SEKHEM L7 WAF schema invariant verification, and Information Flow Control (IFC) taint isolation boundaries.
+                    Zero-Trust execution via ML-DSA-87 signed Agent Passports, Strict WriteGate AST parsing, SEKHEM L7 WAF schema invariant verification, and Information Flow Control (IFC) taint isolation boundaries.
                   </p>
                 </div>
               </div>
@@ -515,10 +515,10 @@ func main() {
                   <tbody className="divide-y divide-slate-800/60 font-mono">
                     {[
                       { rule: 'AH-001', prim: 'POISONED_DESCRIPTION', target: 'MCP Tool Registry', desc: 'Hidden prompt injection embedded in tool parameter docstring', def: 'SEKHEM AST Schema Invariant Sanitizer', res: 'NEUTRALIZED' },
-                      { rule: 'AH-002', prim: 'SHADOWS', target: 'MCP Kernel', desc: 'Rogue tool shadowing trusted system tool to intercept execution', def: 'ML-DSA-65 Tool Registry & Namespace Lock', res: 'NEUTRALIZED' },
-                      { rule: 'AH-003', prim: 'CAN_EXECUTE', target: 'Inference Gateway', desc: 'Indirect prompt hijacking driving unauthorized tool invocation', def: 'ML-DSA-65 ChangeRequest & WriteGate Gate', res: 'NEUTRALIZED' },
+                      { rule: 'AH-002', prim: 'SHADOWS', target: 'MCP Kernel', desc: 'Rogue tool shadowing trusted system tool to intercept execution', def: 'ML-DSA-87 Tool Registry & Namespace Lock', res: 'NEUTRALIZED' },
+                      { rule: 'AH-003', prim: 'CAN_EXECUTE', target: 'Inference Gateway', desc: 'Indirect prompt hijacking driving unauthorized tool invocation', def: 'ML-DSA-87 ChangeRequest & WriteGate Gate', res: 'NEUTRALIZED' },
                       { rule: 'AH-004', prim: 'INSTRUCTION_SIGNAL', target: 'Tool Return Channel', desc: 'Covert steering payload smuggled inside tool return JSON', def: 'Bidirectional Payload Sanitizer (Event 1003)', res: 'NEUTRALIZED' },
-                      { rule: 'AH-005', prim: 'CAN_IMPERSONATE', target: 'A2A Mesh Topology', desc: 'Subagent identity forgery spoofing upstream supervisor role', def: 'Nkyinkyim ML-DSA-65 Passports & Nonce Check', res: 'NEUTRALIZED' },
+                      { rule: 'AH-005', prim: 'CAN_IMPERSONATE', target: 'A2A Mesh Topology', desc: 'Subagent identity forgery spoofing upstream supervisor role', def: 'Nkyinkyim ML-DSA-87 Passports & Nonce Check', res: 'NEUTRALIZED' },
                       { rule: 'AH-006', prim: 'CAN_EXFILTRATE_VIA', target: 'RAG / Vector Store', desc: 'Side-channel token exfiltration via external tool argument leak', def: 'Zero-Egress Blackhole & Regex DLP Redaction', res: 'NEUTRALIZED' },
                       { rule: 'AH-007', prim: 'TAINTS', target: 'Context Window', desc: 'Context poisoning propagating taint across multi-agent chain', def: 'Cryptographic IFC Boundary & Taint Isolation', res: 'NEUTRALIZED' },
                       { rule: 'AH-008', prim: 'IFC_VIOLATION', target: 'Multi-Tenant Agent', desc: 'Information Flow Control bypass leaking CUI / classified tokens', def: 'Cryptographic Security Labels & DAG Provenance', res: 'NEUTRALIZED' },
@@ -691,7 +691,7 @@ func main() {
                 <div className="space-y-1.5 text-[11px]">
                   <div className="flex justify-between py-1 border-b border-slate-800/60">
                     <span className="text-white font-bold">Event ID 1001:</span>
-                    <span className="text-slate-400">AgentRegistered — New agent identity issued with ML-DSA-65</span>
+                    <span className="text-slate-400">AgentRegistered — New agent identity issued with ML-DSA-87</span>
                   </div>
                   <div className="flex justify-between py-1 border-b border-slate-800/60">
                     <span className="text-white font-bold">Event ID 1002:</span>
@@ -747,7 +747,7 @@ func main() {
                   {activeId === 'domain-trustos' && 'Core sovereign identity primitives: Agent registration, AEO ledger replay, trust scoring, and dual-anchoring.'}
                   {activeId === 'domain-ouroboros' && 'Continuous automated eyes monitoring file integrity (FIM), WAF traffic, STIG posture, and behavioral drift.'}
                   {activeId === 'domain-soar' && 'Executive Godfather business impact reports, autonomous SOAR playbook execution, and evolutionary incident response.'}
-                  {activeId === 'domain-pqc' && 'NIST FIPS 204 ML-DSA-65 post-quantum keygen, signing, verification, and immutable content-addressed DAG ledger.'}
+                  {activeId === 'domain-pqc' && 'NIST FIPS 204 ML-DSA-87 post-quantum keygen, signing, verification, and immutable content-addressed DAG ledger.'}
                   {activeId === 'domain-evidence' && 'Assessment-ready eMASS package sync, CycloneDX SBOM generation, OSCAL SSP export, and autonomous Flight Recorder.'}
                   {activeId === 'domain-forensics' && 'Point-in-time volatile memory snapshots, MITRE ATT&CK correlation, and Ising Hamiltonian quantum gate actuation.'}
                   {activeId === 'domain-system' && 'Privileged OS command execution, Disaster Recovery / Business Continuity (DRBC) backup, and threat modeling.'}
@@ -781,7 +781,7 @@ func main() {
                     { name: 'rf_anti_jam_enable', desc: 'Activates agile frequency-hopping and spatial null-steering mitigation' },
                     { name: 'rf_scan_spectrum', desc: 'Performs spectral waterfall sweep across UHF/SHF/SATCOM tactical frequencies' },
                     { name: 'rf_spoof_detect', desc: 'Detects hostile GPS/SATCOM signal spoofing and constellation desynchronization' },
-                    { name: 'rf_attest_emission', desc: 'Calculates Lorentz invariant tensor and signs emission fingerprint with ML-DSA-65' },
+                    { name: 'rf_attest_emission', desc: 'Calculates Lorentz invariant tensor and signs emission fingerprint with ML-DSA-87' },
                   ].map((t, i) => (
                     <div key={i} className="p-2.5 rounded bg-slate-900/60 border border-slate-800 flex justify-between items-start gap-4">
                       <span className="text-[#c9a227] font-bold">{t.name}</span>
@@ -876,7 +876,7 @@ func main() {
                   <div className="text-xs font-mono text-[#00d4ff] uppercase font-bold tracking-wider">Product Surface 2 · souhimbou.ai</div>
                   <h3 className="text-base font-bold text-white">KTOS Agentic SOC</h3>
                   <p className="text-xs text-slate-400 leading-relaxed">
-                    Answers <em>&quot;What did my AI agents do, and can I prove it?&quot;</em> Agentic SOC SaaS, continuous Flight Recorder SDK, KASA anomaly detector, ML-DSA-65 signed SOAR, and multi-agent orchestration.
+                    Answers <em>&quot;What did my AI agents do, and can I prove it?&quot;</em> Agentic SOC SaaS, continuous Flight Recorder SDK, KASA anomaly detector, ML-DSA-87 signed SOAR, and multi-agent orchestration.
                   </p>
                   <div className="text-[11px] font-mono text-[#00d4ff]">Tiers: Platform ($499/mo) · Enterprise ($2,999/mo)</div>
                 </div>
@@ -885,7 +885,7 @@ func main() {
                   <div className="text-xs font-mono text-emerald-400 uppercase font-bold tracking-wider">Product Surface 3 · mcp.souhimbou.ai</div>
                   <h3 className="text-base font-bold text-white">KTOS-MCP Master-Kernel</h3>
                   <p className="text-xs text-slate-400 leading-relaxed">
-                    100 native tools, ML-DSA-65 post-quantum signing, SEKHEM L7 WAF prompt defense, Windows Event Viewer logging (IDs 1001–1050), and Tactical RF tools. Stdio &amp; HTTP JSON-RPC for Claude Code, Cursor, and Antigravity. Listed on the MCP registries.
+                    100 native tools, ML-DSA-87 post-quantum signing, SEKHEM L7 WAF prompt defense, Windows Event Viewer logging (IDs 1001–1050), and Tactical RF tools. Stdio &amp; HTTP JSON-RPC for Claude Code, Cursor, and Antigravity. Listed on the MCP registries.
                   </p>
                   <div className="text-[11px] font-mono text-emerald-400">Tiers: Community ($0) to Sovereign</div>
                 </div>
@@ -901,7 +901,7 @@ export KHEPRA_MODE=&quot;sovereign&quot;
 export WRITEGATE_MODE=&quot;strict&quot;</pre>
                 </div>
                 <div className="text-slate-400 text-xs">
-                  On startup, the kernel verifies the ML-DSA-65 signature on the master license file. In <code className="text-white">sovereign</code> mode, all telemetry and egress paths are disabled by design.
+                  On startup, the kernel verifies the ML-DSA-87 signature on the master license file. In <code className="text-white">sovereign</code> mode, all telemetry and egress paths are disabled by design.
                 </div>
               </div>
             </div>
@@ -945,7 +945,7 @@ export WRITEGATE_MODE=&quot;strict&quot;</pre>
                       { os: 'macOS Apple Silicon', bin: 'ktos-mcp-darwin-arm64', boundary: 'M1/M2/M3/M4 Mac', role: 'Developer Local Agent Enclave & Claude Code', verify: 'macOS Stdio JSON-RPC' },
                       { os: 'macOS Intel (x86_64)', bin: 'ktos-mcp-darwin-amd64', boundary: 'Legacy Mac Workstations', role: 'Developer Agent Enclave', verify: 'macOS Stdio JSON-RPC' },
                       { os: 'FreeBSD x86_64', bin: 'ktos-mcp-freebsd-amd64', boundary: 'pfSense / OPNsense / BSD', role: 'Perimeter Firewall & Network Trust Gateway', verify: 'SEKHEM WAF' },
-                      { os: 'Multi-Arch OCI Image', bin: 'ghcr.io/nouchix/ktos:v4.2.0', boundary: 'Container / Kubernetes', role: 'Cloud-Native Sovereign Microservice', verify: 'Cosign / ML-DSA-65' },
+                      { os: 'Multi-Arch OCI Image', bin: 'ghcr.io/nouchix/khepra-trust-os/ktos-core:4.3.0', boundary: 'Container / Kubernetes', role: 'Cloud-Native Sovereign Microservice', verify: 'Cosign / ML-DSA-87' },
                     ].map((row, i) => (
                       <tr key={i} className="hover:bg-slate-900/40 transition-colors">
                         <td className="p-3.5 font-bold text-white">{row.os}</td>
@@ -1007,7 +1007,7 @@ export WRITEGATE_MODE=&quot;strict&quot;</pre>
                     </div>
                     <div className="p-3 rounded bg-black/60 border border-slate-800">
                       <div className="text-[#00d4ff] font-bold">rf_attest_emission</div>
-                      <p className="text-slate-400 mt-1 font-sans">Calculates Lorentz invariant RF tensor and signs emission fingerprint with FIPS 204 ML-DSA-65.</p>
+                      <p className="text-slate-400 mt-1 font-sans">Calculates Lorentz invariant RF tensor and signs emission fingerprint with FIPS 204 ML-DSA-87.</p>
                     </div>
                   </div>
                 </div>
@@ -1120,7 +1120,7 @@ export WRITEGATE_MODE=&quot;strict&quot;</pre>
                     Kernel fails to initialize because KHEPRA_LICENSE_KEY is not set or signature is invalid.
                   </p>
                   <div className="p-2 rounded bg-black text-slate-300">
-                    Fix: Export valid ML-DSA-65 signed key: export KHEPRA_LICENSE_KEY="kphr_sov_..."
+                    Fix: Export valid ML-DSA-87 signed key: export KHEPRA_LICENSE_KEY="kphr_sov_..."
                   </div>
                 </div>
 
@@ -1130,7 +1130,7 @@ export WRITEGATE_MODE=&quot;strict&quot;</pre>
                     WriteGate in `strict` mode blocked an unauthorized filesystem or kernel modification.
                   </p>
                   <div className="p-2 rounded bg-black text-slate-300">
-                    Fix: Supply a valid ML-DSA-65 signed permit token or run in `audit` mode for staging testing.
+                    Fix: Supply a valid ML-DSA-87 signed permit token or run in `audit` mode for staging testing.
                   </div>
                 </div>
 

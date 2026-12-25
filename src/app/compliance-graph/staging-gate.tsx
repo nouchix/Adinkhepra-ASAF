@@ -37,7 +37,7 @@ export function StagingGate({ node, onApprove }: { node: any | null; onApprove: 
           Staging Approval Gate
         </h3>
         <span className="text-[10px] font-mono text-[#22c55e] px-2 py-0.5 rounded border border-[#22c55e]/30 bg-[#22c55e]/10">
-          ML-DSA-65 REQUIREMENT
+          UI PREVIEW · NOT CONNECTED
         </span>
       </div>
 

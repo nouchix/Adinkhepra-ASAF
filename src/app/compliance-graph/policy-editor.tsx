@@ -12,7 +12,7 @@ export function PolicyEditor({ node }: { node: any | null }) {
     )
   }
 
-  // Generate a mock APDL syntax block for the selected finding
+  // APDL TEMPLATE PREVIEW (unsigned, not linted). Real lint/signing: asaf_lint + ML-DSA-87 in ktos-mcp.
   const frameworkMap: Record<string, string> = {
     'RHEL-09-212030': '@framework(STIG.RHEL9) @tier(Sovereign) @gate(human)',
     'RHEL-09-431030': '@framework(STIG.RHEL9) @tier(Sovereign) @gate(auto)',
@@ -30,7 +30,7 @@ control ${controlRef} {
   require: sysctl
   apply: crypto.fips_enabled = 1
   maps: NIST.${controlRef}, CCI-000068
-  signature: ML-DSA-65
+  # unsigned template — sign with: adinkhepra apdl sign (ML-DSA-87)
 }`
 
   return (
@@ -50,7 +50,7 @@ control ${controlRef} {
           <ShieldAlert className="w-4 h-4 text-[#cc2a36]/50" />
         </div>
         
-        {/* Mock Syntax Highlighter textarea */}
+        {/* Read-only APDL template preview */}
         <textarea 
           className="w-full h-full bg-transparent text-[#e0eaf5] p-5 font-mono text-xs leading-loose resize-none focus:outline-none focus:ring-1 focus:ring-[#1a9fe8]/50"
           value={apdlCode}
@@ -59,9 +59,13 @@ control ${controlRef} {
       </div>
       
       <div className="px-4 py-3 border-t border-[#1a9fe8]/15 bg-[#050c16] flex justify-between items-center">
-        <span className="text-[10px] font-mono text-slate-500">APDL v1.2.0 • ML-DSA-65 Validated</span>
-        <button className="px-3 py-1.5 text-xs font-bold text-[#050c16] bg-[#1a9fe8] hover:bg-[#4EAEF5] transition-colors rounded">
-          Save Declaration
+        <span className="text-[10px] font-mono text-slate-500">TEMPLATE PREVIEW · UNSIGNED · NOT LINTED</span>
+        <button
+          type="button"
+          onClick={() => navigator.clipboard?.writeText(apdlCode)}
+          className="px-3 py-1.5 text-xs font-bold text-[#050c16] bg-[#1a9fe8] hover:bg-[#4EAEF5] transition-colors rounded"
+        >
+          Copy Template
         </button>
       </div>
     </div>

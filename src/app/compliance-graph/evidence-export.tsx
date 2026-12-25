@@ -12,7 +12,7 @@ export function EvidenceExport({ dagState }: { dagState: any }) {
       setExporting(null)
       alert(
         `Demo interaction only: no ${format.toUpperCase()} package was generated or signed. ` +
-        'This preview does not connect to a real evidence export or ML-DSA-65 signing service.'
+        'This preview does not connect to a real evidence export or ML-DSA-87 signing service.'
       )
     }, 1500)
   }
@@ -25,12 +25,12 @@ export function EvidenceExport({ dagState }: { dagState: any }) {
           C3PAO Evidence Export
         </h3>
         <span className="text-[10px] font-mono text-[#06b6d4] px-2 py-0.5 rounded border border-[#06b6d4]/30 bg-[#06b6d4]/10">
-          DAG ANCHORED
+          UI PREVIEW
         </span>
       </div>
       
       <p className="text-xs text-slate-400 mb-4 leading-relaxed">
-        Generate immutable, ML-DSA-65 signed evidence packages for auditors. All data is cryptographically anchored to the Sovereign DAG.
+        UI preview only. Signed OSCAL 1.2.3 / POA&M evidence packages are produced by the ktos-mcp binary (khepra_export_attestation, ML-DSA-87), not by this browser view.
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">

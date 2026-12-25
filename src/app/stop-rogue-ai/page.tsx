@@ -5,7 +5,7 @@ import { QuickEnquiryForm } from '@/components/QuickEnquiryForm'
 export const metadata = {
   title: 'Stop Rogue AI Agents | KTOS-MCP Runtime Gate — NouchiX',
   description:
-    'Stop prompt-injected and over-privileged AI agents before they execute destructive MCP tool calls. 113 verified tools + FIPS 204 ML-DSA-87 proof.',
+    'Stop prompt-injected and over-privileged AI agents before they execute destructive MCP tool calls. 120 verified tools + FIPS 204 ML-DSA-87 proof.',
 }
 
 export default function StopRogueAiPage() {

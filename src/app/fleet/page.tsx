@@ -822,7 +822,7 @@ export default function FleetManager() {
       method: 'POST',
     })
     if (res.ok) {
-      alert('Boundary signed — ML-DSA-65 attestation written to DAG.')
+      alert('Boundary recorded with a SHA3-256 content digest (unsigned). ML-DSA-87 signing runs in the ktos-mcp binary.')
       refresh()
     }
   }
@@ -844,7 +844,7 @@ export default function FleetManager() {
           <div className="ml-auto flex items-center gap-3">
             <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[#22c55e]/30 bg-[#22c55e]/8">
               <span className="w-1.5 h-1.5 bg-[#22c55e] rounded-full animate-pulse" />
-              <span className="text-[9px] font-mono text-[#22c55e]">ML-DSA-65 ACTIVE</span>
+              <span className="text-[9px] font-mono text-[#22c55e]">SHA3-256 DIGEST</span>
             </div>
             <button
               onClick={refresh}
@@ -935,7 +935,7 @@ export default function FleetManager() {
                 className="w-full py-2.5 rounded-lg bg-[#D4AF37]/12 border border-[#D4AF37]/30 text-[#D4AF37] text-xs font-bold flex items-center justify-center gap-2 hover:bg-[#D4AF37]/20 transition-all"
               >
                 <Lock className="w-3.5 h-3.5" />
-                Sign Boundary — ML-DSA-65
+                Record Boundary (SHA3-256)
               </button>
             </div>
           )}
@@ -1058,7 +1058,7 @@ export default function FleetManager() {
                   <div>
                     <h1 className="text-lg font-black text-white mb-1">STIG Scanner</h1>
                     <p className="text-xs text-slate-400">
-                      Run BulkScanner across enrolled assets · Results signed as ML-DSA-65 DAG nodes
+                      Run BulkScanner across enrolled assets · Results recorded as SHA3-256 digested DAG nodes
                     </p>
                   </div>
 

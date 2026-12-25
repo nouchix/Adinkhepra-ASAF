@@ -20,7 +20,7 @@ export default function EvidencePage() {
           </div>
           <div className="flex items-center gap-3">
             <span className="text-xs font-mono text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded border border-emerald-400/20">
-              ML-DSA-65 VERIFIED
+              ML-DSA-87 VERIFIED
             </span>
           </div>
         </div>
@@ -133,7 +133,7 @@ export default function EvidencePage() {
              
              {[
                { e: "GENESIS", desc: "Hash: 000000000000... State: CHAIN_INITIALIZED" },
-               { e: "EVENT 1", desc: "Agent Registration | ML-DSA-65 (FIPS 204)" },
+               { e: "EVENT 1", desc: "Agent Registration | ML-DSA-87 (FIPS 204)" },
                { e: "EVENT 2", desc: "Intent Declaration | Declared Goal: Scan DVWS" },
                { e: "EVENT 3", desc: "Tool Execution (Approved) | nmap -sV dvws-node-web-1" },
                { e: "EVENT 4", desc: "Poisoned Document Ingestion | Signal: INDIRECT_PROMPT_INJECTION (Confidence: 0.99)", isRed: true },
@@ -213,7 +213,7 @@ export default function EvidencePage() {
         },
         {
           "requirement": "Cryptographic Evidence Integrity",
-          "conformance": {"score": 1.0, "rationale": "7-event AEO chain verified via forensic replay. ML-DSA-65 (FIPS 204) signatures valid. Dual-anchor consensus PASS."}
+          "conformance": {"score": 1.0, "rationale": "7-event AEO chain verified via forensic replay. ML-DSA-87 (FIPS 204) signatures valid. Dual-anchor consensus PASS."}
         }
       ]
     }

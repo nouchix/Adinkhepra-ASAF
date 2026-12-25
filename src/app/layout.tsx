@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'NouchiX (SecRed Knowledge Inc.) — Cryptographic Proof for Defense & AI',
-    description: 'Featured STIGViewer Partner. 113 verified KTOS-MCP tools, 2,700+ GHCR open-core pulls, 19,943 DISA STIG mappings, and FIPS 204 ML-DSA-87 evidence DAGs.',
+    description: 'Featured STIGViewer Partner. 120 verified KTOS-MCP tools, 2,700+ GHCR open-core pulls, 19,943 DISA STIG mappings, and FIPS 204 ML-DSA-87 evidence DAGs.',
     url: 'https://www.nouchix.com',
     siteName: 'NouchiX · SecRed Knowledge Inc.',
     type: 'website',

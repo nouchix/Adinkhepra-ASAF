@@ -69,7 +69,7 @@ export async function POST(req: NextRequest) {
     const safeResponsePayload = scrubSecrets({
       ok: true,
       asset,
-      message: `Asset ${cleanHost} successfully enrolled into enclave "${targetEnclave}" with ML-DSA-65 signed attestation.`
+      message: `Asset ${cleanHost} successfully enrolled into enclave "${targetEnclave}" with a SHA3-256 content digest (unsigned; ML-DSA-87 signing runs in the ktos-mcp binary).`
     })
 
     const { fingerprint } = generateSpectralFingerprint(safeResponsePayload, 'asaf-enroll-membrane')

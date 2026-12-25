@@ -31,7 +31,7 @@ export function EnrollmentWizard({ onClose }: { onClose: () => void }) {
   const [scanStatus, setScanStatus] = useState('Ready for subnet sweep.')
   const [discoveredHosts, setDiscoveredHosts] = useState<any[]>([])
   const [cidrValue, setCidrValue] = useState('10.200.1.0/24')
-  const [subnetEnclave, setSubnetEnclave] = useState('Groff-MSP-Enclave')
+  const [subnetEnclave, setSubnetEnclave] = useState('Default-Enclave')
 
   // ── Mode B: CSV Bulk State ────────────────────────────────────────────────
   const [csvText, setCsvText] = useState('')
@@ -71,7 +71,7 @@ export function EnrollmentWizard({ onClose }: { onClose: () => void }) {
   // ── Mode E: Sovereign Fleet Agent State ───────────────────────────────────
   const [fleetAgents, setFleetAgents] = useState<any[]>([])
   const [fleetLoading, setFleetLoading] = useState(false)
-  const [enrollmentSecret, setEnrollmentSecret] = useState('sec-khepra-msp-lab-2026')
+  const [enrollmentSecret, setEnrollmentSecret] = useState('')
   const [copiedCmd, setCopiedCmd] = useState<'ps' | 'sh' | null>(null)
   const [auditTriggered, setAuditTriggered] = useState(false)
 
@@ -140,7 +140,7 @@ export function EnrollmentWizard({ onClose }: { onClose: () => void }) {
 
       const data = await res.json()
       if (data.ok) {
-        setScanStatus(`✅ Successfully enrolled ${data.totalEnrolled} assets to DAG with ML-DSA-65 signatures.`)
+        setScanStatus(`✅ Successfully enrolled ${data.totalEnrolled} assets to DAG with SHA3-256 content digests (unsigned).`)
       } else {
         setScanStatus(`Enrollment failed: ${data.message || data.error}`)
       }
@@ -152,40 +152,8 @@ export function EnrollmentWizard({ onClose }: { onClose: () => void }) {
   }
 
   // ───────────────────────────────────────────────────────────────────────────
-  // MODE B: CSV & Groff MSP Lab Handlers
+  // MODE B: CSV Handlers
   // ───────────────────────────────────────────────────────────────────────────
-  const handleLoadGroffLab = async () => {
-    setIsEnrollingBulk(true)
-    setBulkStatus('idle')
-    setBulkMessage('Loading Groff Networks 25-Endpoint Canonical MSP Lab topology...')
-
-    try {
-      const res = await fetch('/api/fleet/bulk-enroll', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ loadSample: true, targetEnclave: 'Groff-MSP-Enclave' })
-      })
-
-      const data = await res.json()
-      if (data.ok) {
-        setParsedCsvHosts(data.assets || [])
-        setScopingSummary(data.scopingSummary)
-        setBulkStatus('success')
-        setBulkMessage(
-          `✅ Enrolled all ${data.totalEnrolled} MSP lab assets with ML-DSA-65 attestation. CUI Assets: ${data.scopingSummary?.cuiAssets}, Security Protection: ${data.scopingSummary?.securityProtectionAssets}.`
-        )
-      } else {
-        setBulkStatus('failed')
-        setBulkMessage(`Failed to load lab sample: ${data.message || data.error}`)
-      }
-    } catch (e: any) {
-      setBulkStatus('failed')
-      setBulkMessage(`Error loading lab sample: ${e.message}`)
-    } finally {
-      setIsEnrollingBulk(false)
-    }
-  }
-
   const handleCustomCsvImport = async () => {
     if (!csvText.trim()) return
     setIsEnrollingBulk(true)
@@ -196,7 +164,7 @@ export function EnrollmentWizard({ onClose }: { onClose: () => void }) {
       const res = await fetch('/api/fleet/bulk-enroll', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ csv: csvText, targetEnclave: 'Groff-MSP-Enclave' })
+        body: JSON.stringify({ csv: csvText, targetEnclave: 'Default-Enclave' })
       })
 
       const data = await res.json()
@@ -205,7 +173,7 @@ export function EnrollmentWizard({ onClose }: { onClose: () => void }) {
         setScopingSummary(data.scopingSummary)
         setBulkStatus('success')
         setBulkMessage(
-          `✅ Successfully imported ${data.totalEnrolled} asset(s) with ML-DSA-65 signatures. Rejected: ${data.totalRejected || 0}.`
+          `✅ Successfully imported ${data.totalEnrolled} asset(s) with SHA3-256 content digests (unsigned). Rejected: ${data.totalRejected || 0}.`
         )
       } else {
         setBulkStatus('failed')
@@ -347,7 +315,6 @@ export function EnrollmentWizard({ onClose }: { onClose: () => void }) {
       const data = await res.json()
       if (data.ok) {
         setFleetAgents(data.agents || [])
-        if (data.enrollmentSecret) setEnrollmentSecret(data.enrollmentSecret)
       }
     } catch (e) {
       console.error('Failed to fetch fleet agents', e)
@@ -404,7 +371,7 @@ export function EnrollmentWizard({ onClose }: { onClose: () => void }) {
                 Connect Assets — Enrollment Wizard
               </div>
               <div className="text-[11px] text-slate-400 font-mono">
-                Groff Networks MSP Lab Edition | Patent Pending
+                Patent Pending · U.S. Provisional Application No. 63/942,886
               </div>
             </div>
           </div>
@@ -502,7 +469,7 @@ export function EnrollmentWizard({ onClose }: { onClose: () => void }) {
                     onChange={(e) => setSubnetEnclave(e.target.value)}
                     className="w-full bg-[#050c16] border border-slate-700 rounded p-2 text-xs text-white focus:border-[#4EAEF5] focus:outline-none"
                   >
-                    <option value="Groff-MSP-Enclave">Groff-MSP-Enclave (Primary)</option>
+                    <option value="Default-Enclave">Default-Enclave (Primary)</option>
                     <option value="Alpha Zone">Alpha Zone (Production CUI)</option>
                     <option value="Local Enclave">Local Sovereign Enclave</option>
                   </select>
@@ -587,25 +554,17 @@ export function EnrollmentWizard({ onClose }: { onClose: () => void }) {
           )}
 
           {/* ───────────────────────────────────────────────────────────────── */}
-          {/* MODE B: CSV & GROFF MSP LAB IMPORT */}
+          {/* MODE B: CSV IMPORT */}
           {/* ───────────────────────────────────────────────────────────────── */}
           {activeTab === 'csv' && (
             <div className="space-y-4">
               <div className="flex items-start justify-between">
                 <div>
-                  <h2 className="text-white font-bold text-base">Mode B — CSV Bulk Enrollment & MSP Lab Template</h2>
+                  <h2 className="text-white font-bold text-base">Mode B — CSV Bulk Enrollment</h2>
                   <p className="text-slate-400 text-xs mt-0.5">
-                    Import asset rosters via CSV, or click below to load the complete 25-endpoint lab baseline for Groff Networks.
+                    Import your real asset roster via CSV. Sample lab topologies are disabled — only operator-supplied endpoints are enrolled.
                   </p>
                 </div>
-                <button
-                  onClick={handleLoadGroffLab}
-                  disabled={isEnrollingBulk}
-                  className="flex items-center gap-2 bg-gradient-to-r from-[#1a9fe8] to-blue-600 hover:from-[#4EAEF5] hover:to-blue-500 text-white font-bold py-2 px-4 rounded-lg text-xs shadow-[0_0_15px_rgba(26,159,232,0.4)] transition-all cursor-pointer shrink-0"
-                >
-                  {isEnrollingBulk ? <Loader2 className="w-4 h-4 animate-spin" /> : <Server className="w-4 h-4" />}
-                  Load 25-Endpoint MSP Lab Sample
-                </button>
               </div>
 
               {/* Scoping Summary Cards if loaded */}
@@ -651,7 +610,7 @@ export function EnrollmentWizard({ onClose }: { onClose: () => void }) {
                   rows={3}
                   value={csvText}
                   onChange={(e) => setCsvText(e.target.value)}
-                  placeholder="host,port,hostname,os,protocol&#10;10.200.1.50,22,app-srv01.grofflab.internal,RHEL 9,ssh&#10;10.200.1.51,3389,ws-exec02.grofflab.internal,Windows 11,rdp"
+                  placeholder="host,port,hostname,os,protocol&#10;10.200.1.50,22,app-srv01.corp.example,RHEL 9,ssh&#10;10.200.1.51,3389,ws-exec02.corp.example,Windows 11,rdp"
                   className="w-full bg-[#050c16] border border-slate-700 rounded p-2 text-xs text-white font-mono focus:border-[#4EAEF5] focus:outline-none"
                 />
                 <button
@@ -704,7 +663,7 @@ export function EnrollmentWizard({ onClose }: { onClose: () => void }) {
                           </td>
                           <td className="p-2 font-mono text-[10px] text-slate-400">{a.stigProfile}</td>
                           <td className="p-2 font-mono text-[10px] text-emerald-400">
-                            {a.attestation?.dagNode ? a.attestation.dagNode.slice(0, 12) : 'ML-DSA-65'}
+                            {a.attestation?.dagNode ? a.attestation.dagNode.slice(0, 12) : 'UNSIGNED'}
                           </td>
                         </tr>
                       ))
@@ -987,7 +946,7 @@ export function EnrollmentWizard({ onClose }: { onClose: () => void }) {
                     className="flex-1 bg-[#0a1526] border border-slate-700 rounded p-2 text-xs text-white focus:border-[#4EAEF5] focus:outline-none"
                   >
                     <option value="Local Enclave">Local Enclave</option>
-                    <option value="Groff-MSP-Enclave">Groff-MSP-Enclave</option>
+                    <option value="Default-Enclave">Default-Enclave</option>
                     <option value="Alpha Zone">Alpha Zone (Production)</option>
                   </select>
                 </div>
@@ -1103,7 +1062,7 @@ export function EnrollmentWizard({ onClose }: { onClose: () => void }) {
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-bold text-slate-300">Enclave Secret Token</span>
                   <span className="font-mono text-amber-400 bg-black/40 px-2 py-0.5 rounded border border-slate-700">
-                    {enrollmentSecret}
+                    {enrollmentSecret ? '••••••••' : 'Issued out-of-band by hub operator (export KHEPRA_FLEET_TOKEN)'}
                   </span>
                 </div>
 
@@ -1198,7 +1157,7 @@ export function EnrollmentWizard({ onClose }: { onClose: () => void }) {
                             </span>
                           </td>
                           <td className="p-2.5 font-mono text-[10px] text-amber-400">
-                            {ag.signature ? ag.signature.slice(0, 16) + '...' : 'ML-DSA-65'}
+                            {ag.signature ? ag.signature.slice(0, 16) + '...' : 'UNSIGNED'}
                           </td>
                         </tr>
                       ))
@@ -1217,7 +1176,7 @@ export function EnrollmentWizard({ onClose }: { onClose: () => void }) {
             <span className="text-emerald-400 flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5" /> SEKHEM WAF Active
             </span>
-            <span>ML-DSA-65 PQC</span>
+            <span>SHA3-256 digest · ML-DSA-87 via ktos-mcp</span>
           </div>
         </div>
       </div>
