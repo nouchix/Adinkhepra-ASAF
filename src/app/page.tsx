@@ -152,7 +152,7 @@ export default function NouchiXCorporatePage() {
             Your engineers already connect Claude Code, Cursor, and OpenClaw to internal tools over MCP.
             If the organization behind <strong className="text-white">STIGViewer.com</strong> trusted SecRed Knowledge Inc.
             (d/b/a <strong className="text-white">NouchiX</strong>) to integration-test their API and MCP Server beta,
-            you can trust our <strong className="text-white">113-tool KTOS-MCP kernel</strong> and{' '}
+            you can trust our <strong className="text-white">120-tool KTOS-MCP kernel</strong> and{' '}
             <strong className="text-[#10b981]">FIPS 204 ML-DSA-87 DAG</strong> to enforce fail-closed{' '}
             <code className="text-white">@gate(human)</code> approvals offline.
           </p>
@@ -273,7 +273,7 @@ export default function NouchiXCorporatePage() {
           </h2>
           <p className="mt-2 text-sm text-[#94a3b8] max-w-3xl">
             SecRed Knowledge Inc. is a live Featured Partner on <code className="text-white">stigviewer.com/partners</code>.
-            Before shipping our own 113-tool MCP kernel, we integration-tested STIGViewer’s REST API v1 and MCP server beta.
+            Before shipping our own 120-tool MCP kernel, we integration-tested STIGViewer’s REST API v1 and MCP server beta.
           </p>
 
           <div className="mt-8 grid md:grid-cols-2 gap-6">

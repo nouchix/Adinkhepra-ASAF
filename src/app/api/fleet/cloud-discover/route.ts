@@ -58,97 +58,25 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // ── 2. CLOUD DISCOVERY INSTANCE ENUMERATION ──────────────────────────────
-    // Simulated live sovereign discovery of VPC instances inside GovCloud enclave
-    const discoveredInstances: CloudInstance[] = [
-      {
-        instanceId: 'i-0gov9823f4a123b01',
-        name: 'GOV-APP-CLUSTER-01',
-        privateIp: '10.150.10.12',
-        publicIp: '100.112.45.10',
-        os: 'Red Hat Enterprise Linux 9.4 (GovCloud AMIs)',
-        stigProfile: 'RHEL-09-STIG-V1R3',
-        cmmcCategory: 'cui',
-        region: credentials.region || 'us-gov-west-1',
-        state: 'running'
-      },
-      {
-        instanceId: 'i-0gov8742e9c456c02',
-        name: 'GOV-DB-ENCRYPTED-01',
-        privateIp: '10.150.20.24',
-        os: 'Windows Server 2022 Datacenter (FIPS 140-3 Mode)',
-        stigProfile: 'Windows-2022-STIG-V1R3',
-        cmmcCategory: 'cui',
-        region: credentials.region || 'us-gov-west-1',
-        state: 'running'
-      },
-      {
-        instanceId: 'i-0gov3311d2a789d03',
-        name: 'GOV-IAM-PROXY-DMZ',
-        privateIp: '10.150.0.5',
-        publicIp: '100.112.45.11',
-        os: 'Red Hat Enterprise Linux 9.4',
-        stigProfile: 'RHEL-09-STIG-V1R3',
-        cmmcCategory: 'security',
-        region: credentials.region || 'us-gov-west-1',
-        state: 'running'
-      }
-    ]
-
-    let enrolledCount = 0
-    if (autoEnroll) {
-      const fleetAssets: FleetAsset[] = discoveredInstances.map((inst) => {
-        const assetId = `cloud-${inst.instanceId}`
-        const attestation = generatePqcAttestation(
-          {
-            assetId,
-            instanceId: inst.instanceId,
-            privateIp: inst.privateIp,
-            os: inst.os,
-            enclave: targetEnclave
-          },
-          targetEnclave
-        )
-        return {
-          id: assetId,
-          name: inst.name,
-          host: inst.privateIp,
-          port: inst.os.includes('Windows') ? 5985 : 22,
-          hostname: `${inst.name.toLowerCase()}.govcloud.internal`,
-          protocol: inst.os.includes('Windows') ? 'WINRM' : 'SSH',
-          os: inst.os,
-          deviceType: 'cloud',
-          cmmcCategory: inst.cmmcCategory,
-          stigProfile: inst.stigProfile,
-          enclave: targetEnclave,
-          authMethod: 'IAM Role',
-          username: 'cloud-ops',
-          status: 'ACTIVE',
-          sprsImpact: 15,
-          lastSeen: new Date().toISOString(),
-          attestation
-        }
-      })
-      const res = addAssets(fleetAssets)
-      enrolledCount = res.added
-    }
-
-    // ── 3. SEKHEM EGRESS SECRET SCRUBBING ─────────────────────────────────────
+    // ── 2. FAIL-CLOSED: NATIVE CLOUD SDK DISCOVERY IS ROADMAP (LIC-04) ──────
+    // Zero simulated or hardcoded VPC instances in production paths (AGENTS.md #9).
     const payload = scrubSecrets({
-      ok: true,
+      ok: false,
+      status: 'UNCONFIGURED',
       provider,
       enclave: targetEnclave,
-      totalDiscovered: discoveredInstances.length,
-      autoEnrolled: autoEnroll,
-      enrolledCount,
-      instances: discoveredInstances,
-      message: `Successfully connected to ${provider.toUpperCase()}: ${discoveredInstances.length} sovereign instance(s) discovered in ${credentials.region || 'GovCloud'}.`
+      totalDiscovered: 0,
+      autoEnrolled: false,
+      enrolledCount: 0,
+      instances: [] as CloudInstance[],
+      message:
+        'Native AWS GovCloud / Azure Gov SDK instance discovery is on the roadmap (LIC-04). Enroll hosts directly via SSH/WinRM or the bare-metal KHEPRA fleet daemon.'
     })
 
     const { fingerprint } = generateSpectralFingerprint(payload, 'asaf-cloud-discover')
 
     return NextResponse.json(payload, {
-      status: 200,
+      status: 501,
       headers: {
         'X-Sekhem-FP': fingerprint,
         'X-Sekhem-WAF': 'PASS'

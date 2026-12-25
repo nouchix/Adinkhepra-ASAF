@@ -231,7 +231,7 @@ export default function DocsPage() {
                   <div className="p-4 rounded-lg bg-slate-900/60 border border-slate-800">
                     <h4 className="font-bold text-[#00d4ff] mb-1">Post-Quantum Cryptography (PQC)</h4>
                     <p className="text-slate-400">
-                      ML-DSA-65 (FIPS 204) signatures on all Agent Evidence Objects (AEO); CRYSTALS-Kyber-1024 (pre-standard; FIPS 203 ML-KEM-1024 migration in progress) key encapsulation.
+                      ML-DSA-87 (FIPS 204) signatures on all Agent Evidence Objects (AEO); ML-KEM-1024 (FIPS 203) key encapsulation via Go stdlib.
                     </p>
                   </div>
                   <div className="p-4 rounded-lg bg-slate-900/60 border border-slate-800">
