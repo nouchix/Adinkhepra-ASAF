@@ -236,6 +236,55 @@ export default function NouchiXCorporatePage() {
               </div>
             </div>
           </div>
+
+          {/* Recorded Playwright E2E Proof: Real asaf-hub.exe + ML-DSA-87 HITL */}
+          <div id="fleet-hub-e2e" className="mt-10 rounded-xl border border-[#23304a] bg-[#0f1420] p-6 space-y-5 shadow-xl">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div className="font-mono text-[11px] uppercase tracking-widest text-[#10b981]">
+                  Recorded E2E Verification · Real asaf-hub.exe · Zero Mocks
+                </div>
+                <h3 className="mt-1 text-xl font-bold text-white">
+                  Fleet Hub Enrollment, ML-DSA-87 HITL Approval &amp; Replay-Blocked Revocation
+                </h3>
+              </div>
+              <span className="font-mono text-[10px] px-2.5 py-1 rounded border border-[#23304a] bg-[#080c14] text-[#00d4ff]">
+                CA PIN · kphr_enl_ · FIPS 204
+              </span>
+            </div>
+            <div className="rounded-lg overflow-hidden border border-[#23304a] bg-black">
+              <video
+                src="/demos/fleet-hub/khepra-fleet-hub-e2e-demo.webm"
+                poster="/demos/fleet-hub/03-hitl-approved-scan.png"
+                controls
+                muted
+                loop
+                playsInline
+                className="w-full h-auto block"
+              />
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {[
+                { img: '/demos/fleet-hub/01-clean-hub-sealed.png', cap: '01 // Clean Hub Sealed (SPRS 0)' },
+                { img: '/demos/fleet-hub/02-host-enrolled.png', cap: '02 // Scoped Token Enrolled · 401 Rejected' },
+                { img: '/demos/fleet-hub/03-hitl-approved-scan.png', cap: '03 // ML-DSA-87 Approved · Replay 403' },
+                { img: '/demos/fleet-hub/04-revoked-resealed.png', cap: '04 // Revoked & Re-Sealed (403)' },
+              ].map((s) => (
+                <a
+                  key={s.img}
+                  href={s.img}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg border border-[#23304a] bg-[#080c14] overflow-hidden hover:border-[#00d4ff]/60 transition-colors"
+                >
+                  <img src={s.img} alt={s.cap} className="w-full h-auto block" />
+                  <div className="px-2.5 py-2 border-t border-[#23304a] font-mono text-[10px] text-[#94a3b8]">
+                    {s.cap}
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
         </section>
 
         {/* PAIN POINTS */}
