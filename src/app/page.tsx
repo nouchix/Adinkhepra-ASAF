@@ -180,6 +180,37 @@ export default function NouchiXCorporatePage() {
             </Link>
           </div>
 
+          <div className="mt-8 grid md:grid-cols-2 gap-4 max-w-4xl">
+            <a
+              href="https://www.souhimbou.ai/sandbox"
+              className="group rounded-xl border border-[#00d4ff]/40 bg-[#0f1420] p-5 hover:border-[#00d4ff] transition-colors"
+            >
+              <div className="font-mono text-[10px] uppercase tracking-widest text-[#00d4ff]">
+                Track 01 · AI-Agent &amp; DevSecOps Teams
+              </div>
+              <div className="mt-1.5 text-lg font-bold text-white group-hover:text-[#00d4ff] transition-colors">
+                Agentic SOC &amp; Live MCP Sandbox →
+              </div>
+              <p className="mt-1.5 text-xs text-[#94a3b8] leading-relaxed">
+                Block prompt injections with SEKHEM WAF and seal every tool call into an offline-verifiable ML-DSA-87 DAG. Test zero-signup in 60 seconds.
+              </p>
+            </a>
+            <a
+              href="https://adinkhepra.com"
+              className="group rounded-xl border border-[#d4a934]/40 bg-[#0f1420] p-5 hover:border-[#d4a934] transition-colors"
+            >
+              <div className="font-mono text-[10px] uppercase tracking-widest text-[#d4a934]">
+                Track 02 · Defense / CMMC / DIB CISOs
+              </div>
+              <div className="mt-1.5 text-lg font-bold text-white group-hover:text-[#d4a934] transition-colors">
+                CMMC &amp; DISA STIG Fleet Hub →
+              </div>
+              <p className="mt-1.5 text-xs text-[#94a3b8] leading-relaxed">
+                Sovereign TLS hub (CA SHA-256 pinning, kphr_enl_ bootstrap tokens, ML-DSA-87 HITL) with 19,943 DISA STIG mappings (14,099 CMMC L2) &amp; OSCAL 1.2.3.
+              </p>
+            </a>
+          </div>
+
           <div className="mt-10">
             <QuickEnquiryForm
               defaultTopic="Stop Rogue AI Agents (KTOS-MCP Audit)"
